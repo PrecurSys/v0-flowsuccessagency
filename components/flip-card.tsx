@@ -55,9 +55,21 @@ export function FlipCard({ pack, kind }: { pack: Pack; kind: 'cm' | 'rc' }) {
             <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-brand">{pack.tag}</p>
             <p className="mb-3 mt-1 text-base font-medium text-ink">{pack.name}</p>
             <div className="flex flex-col gap-1.5 overflow-y-auto">
+              {pack.inherits && (
+                <p className="mb-0.5 text-[11px] font-semibold text-brand-dark">{pack.inherits}</p>
+              )}
               {pack.items.map((item) => (
                 <div key={item} className="flex items-start gap-2 text-xs leading-snug text-ink">
                   <Check className="mt-0.5 h-3 w-3 shrink-0 text-brand" strokeWidth={3} />
+                  {item}
+                </div>
+              ))}
+              {pack.exclusive?.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-start gap-2 text-xs font-medium leading-snug text-brand-dark"
+                >
+                  <Star className="mt-0.5 h-3 w-3 shrink-0 fill-gold text-brand" strokeWidth={2} />
                   {item}
                 </div>
               ))}

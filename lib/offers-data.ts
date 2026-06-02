@@ -4,7 +4,12 @@ export type Pack = {
   recommended: boolean
   hook: string
   price: string
+  /** En-tête "Tout le pack X, et en plus :" pour les paliers supérieurs */
+  inherits?: string
+  /** Lignes standards qui montent d'un palier à l'autre */
   items: string[]
+  /** Atouts exclusifs du palier, mis en avant visuellement */
+  exclusive?: string[]
   result: string
 }
 
@@ -14,6 +19,8 @@ export type Combo = {
   price: string
   save: string
   featured: boolean
+  /** Bonus offert (ex: campagne SMS) */
+  bonus?: string
 }
 
 export type Module = {
@@ -37,6 +44,9 @@ export const sectors: { key: SectorKey; label: string }[] = [
   { key: 'realestate', label: 'Mandataires immobiliers' },
 ]
 
+/** Mention légale et conditions affichées sous les offres */
+export const pricingNote = 'Tarifs TTC · Engagement 3 mois, puis sans engagement'
+
 export const data: Record<SectorKey, SectorData> = {
   local: {
     cmIntro:
@@ -48,47 +58,50 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CM · Pack 1',
         name: 'Starter',
         recommended: false,
-        hook: "Votre activité mérite une vraie présence en ligne. On la construit ensemble.",
+        hook: 'Je lance ma présence en ligne sur de bonnes bases.',
         price: '390€',
         items: [
-          'Analyse de votre situation de départ',
-          'Définition de votre ligne de communication',
+          'Identité visuelle et ligne éditoriale créées au lancement',
           '8 publications par mois',
-          '16 stories par mois',
+          '12 stories par mois',
           '1 séance photo et vidéo sur place',
-          'Création de votre identité visuelle',
-          'Réponse aux commentaires de votre communauté',
+          '1 reel monté par mois',
+          'Réponse aux commentaires et messages',
         ],
-        result: 'Une page Instagram et Facebook qui donne envie et qui vous ressemble.',
+        result: 'Une page Instagram et Facebook qui vous ressemble et donne envie.',
       },
       {
         tag: 'CM · Pack 2',
         name: 'Croissance',
         recommended: true,
-        hook: 'Des contenus réguliers qui attirent de nouveaux clients chaque semaine.',
+        hook: "J'attire de nouveaux clients chaque semaine.",
         price: '590€',
+        inherits: 'Tout le pack Starter, et en plus :',
         items: [
-          'Analyse et stratégie de communication sur mesure',
           '12 publications par mois',
           '20 stories par mois',
           '2 séances photo et vidéo sur place',
-          'Identité visuelle soignée',
-          'Réponse aux commentaires et gestion de vos avis en ligne',
+          '2 reels montés par mois',
         ],
+        exclusive: ['Gestion de vos avis Google'],
         result: 'Plus de visibilité, plus de trafic, plus de clients qui poussent votre porte.',
       },
       {
         tag: 'CM · Pack 3',
         name: 'Premium',
         recommended: false,
-        hook: "Devenez le premier nom qui vient à l'esprit dans votre quartier.",
-        price: '890€',
+        hook: 'Je deviens la référence de mon quartier.',
+        price: '850€',
+        inherits: 'Tout le pack Croissance, et en plus :',
         items: [
-          'Tout ce qui est inclus dans le Pack Starter et le Pack Croissance',
           '16 publications par mois',
           'Stories publiées tous les jours',
           '4 séances photo et vidéo sur place',
-          'Bilan mensuel de vos résultats',
+          '4 reels montés par mois',
+        ],
+        exclusive: [
+          'Publicité Instagram et Facebook gérée pour vous',
+          'Bilan mensuel et ajustement de votre stratégie',
         ],
         result: 'Vous devenez la référence incontournable de votre quartier.',
       },
@@ -98,13 +111,12 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CSM · Pack 1',
         name: 'Essentiel',
         recommended: false,
-        hook: "Un client content, ça se garde. On vous aide à garder le lien.",
+        hook: 'Je garde le lien avec mes clients.',
         price: '290€',
         items: [
-          'Analyse de votre relation client actuelle',
           'Outil simple pour suivre vos clients',
           'Email de remerciement après chaque visite ou achat',
-          'Invitation à laisser un avis sur Google',
+          'Invitation à laisser un avis Google',
         ],
         result: "Vos clients repartent satisfaits et n'oublient pas de revenir.",
       },
@@ -112,34 +124,51 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CSM · Pack 2',
         name: 'Fidélisation',
         recommended: true,
-        hook: 'Vos clients reviennent. Et ils en parlent autour d\'eux.',
+        hook: 'Mes clients reviennent et en parlent autour d’eux.',
         price: '490€',
-        items: [
-          'Parcours client complet de la première visite à la fidélité',
-          'Programme de fidélité sur mesure',
-          'Messages pour les clients perdus de vue',
-          'Suivi et réponse à vos avis en ligne',
-        ],
+        inherits: 'Tout le pack Essentiel, et en plus :',
+        items: ['Programme de fidélité sur mesure', 'Relance des clients perdus de vue'],
+        exclusive: ['Suivi et réponse à tous vos avis en ligne'],
         result: 'Une clientèle fidèle, régulière, et qui vous recommande.',
       },
       {
         tag: 'CSM · Pack 3',
         name: 'Recommandation',
         recommended: false,
-        hook: 'Vos clients satisfaits deviennent votre meilleure publicité.',
-        price: '690€',
-        items: [
-          'Tout ce qui est inclus dans le Pack Essentiel et le Pack Fidélisation',
-          'Relances automatiques pour les clients perdus de vue',
+        hook: 'Mes clients deviennent ma meilleure publicité.',
+        price: '650€',
+        inherits: 'Tout le pack Fidélisation, et en plus :',
+        items: ['Relances automatiques des clients perdus de vue'],
+        exclusive: [
+          'Système de parrainage : vos clients en amènent d’autres',
           'Bilan mensuel de votre relation client',
         ],
         result: 'Un flux régulier de nouveaux clients, sans effort de votre part.',
       },
     ],
     combos: [
-      { name: 'Pack Starter + Pack Essentiel', original: '680€', price: '610€', save: '−70€', featured: false },
-      { name: 'Pack Croissance + Pack Fidélisation', original: '1 080€', price: '970€', save: '−110€', featured: true },
-      { name: 'Pack Premium + Pack Recommandation', original: '1 580€', price: '1 420€', save: '−160€', featured: false },
+      {
+        name: 'Pack Starter + Pack Essentiel',
+        original: '680€',
+        price: '580€',
+        save: '−100€',
+        featured: false,
+      },
+      {
+        name: 'Pack Croissance + Pack Fidélisation',
+        original: '1 080€',
+        price: '920€',
+        save: '−160€',
+        featured: true,
+        bonus: '1 campagne SMS offerte chaque mois',
+      },
+      {
+        name: 'Pack Premium + Pack Recommandation',
+        original: '1 500€',
+        price: '1 270€',
+        save: '−230€',
+        featured: false,
+      },
     ],
     modules: [
       { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€' },
@@ -158,46 +187,50 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CM · Pack 1',
         name: 'Starter',
         recommended: false,
-        hook: "Avant même de vous rencontrer, vos futurs clients vous cherchent en ligne. Donnons-leur une belle image.",
+        hook: 'Je soigne ma première impression en ligne.',
         price: '490€',
         items: [
-          'Analyse de votre situation de départ',
-          'Stratégie de communication adaptée à votre métier',
+          'Identité visuelle et ligne éditoriale créées au lancement',
           '8 publications par mois',
-          '16 stories par mois',
+          '12 stories par mois',
           '1 séance photo et vidéo sur place',
-          'Mise en valeur de votre image de professionnel',
-          'Réponse aux commentaires de votre communauté',
+          '1 reel monté par mois',
+          'Réponse aux commentaires et messages',
         ],
-        result: 'Une présence en ligne soignée qui inspire confiance à vos futurs clients.',
+        result: 'Une présence en ligne qui inspire confiance à vos futurs clients.',
       },
       {
         tag: 'CM · Pack 2',
         name: 'Croissance',
         recommended: true,
-        hook: 'Des contenus réguliers qui attirent acquéreurs et vendeurs à votre place.',
+        hook: "J'attire acquéreurs et vendeurs à ma place.",
         price: '690€',
+        inherits: 'Tout le pack Starter, et en plus :',
         items: [
-          'Analyse et stratégie de communication sur mesure',
           '12 publications par mois',
           '20 stories par mois',
           '2 séances photo et vidéo sur place',
-          'Réponse aux commentaires et gestion de vos avis en ligne',
+          '2 reels montés par mois',
         ],
+        exclusive: ['Gestion de vos avis Google'],
         result: 'Plus de contacts, plus de visites, plus de mandats.',
       },
       {
         tag: 'CM · Pack 3',
         name: 'Premium',
         recommended: false,
-        hook: 'Soyez la première référence immobilière de votre secteur.',
-        price: '900€',
+        hook: 'Je deviens la référence immobilière de mon secteur.',
+        price: '950€',
+        inherits: 'Tout le pack Croissance, et en plus :',
         items: [
-          'Tout ce qui est inclus dans le Pack Starter et le Pack Croissance',
           '16 publications par mois',
           'Stories publiées tous les jours',
           '4 séances photo et vidéo sur place',
-          'Bilan mensuel de vos résultats',
+          '4 reels montés par mois',
+        ],
+        exclusive: [
+          'Publicité Instagram et Facebook gérée pour vous',
+          'Bilan mensuel et ajustement de votre stratégie',
         ],
         result: 'Vous devenez le premier mandataire auquel on pense dans votre secteur.',
       },
@@ -207,12 +240,11 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CSM · Pack 1',
         name: 'Essentiel',
         recommended: false,
-        hook: "Restez présent après chaque vente. Vos clients s'en souviendront.",
+        hook: 'Je reste présent après chaque vente.',
         price: '390€',
         items: [
-          'Analyse de votre relation client actuelle',
-          'Email envoyé une semaine après la vente pour prendre des nouvelles',
-          'Email envoyé un mois après avec les bonnes adresses du quartier',
+          'Email une semaine après la vente pour prendre des nouvelles',
+          'Email un mois après avec les bonnes adresses du quartier',
           'Invitation à laisser un avis Google',
         ],
         result: 'Vos clients se souviennent de vous, longtemps après la vente.',
@@ -221,35 +253,58 @@ export const data: Record<SectorKey, SectorData> = {
         tag: 'CSM · Pack 2',
         name: 'Fidélisation',
         recommended: true,
-        hook: 'Transformez chaque vente en relation longue durée.',
+        hook: 'Je transforme chaque vente en relation durable.',
         price: '590€',
+        inherits: 'Tout le pack Essentiel, et en plus :',
         items: [
-          'Suivi client de A à Z (acheteur, vendeur, prospect)',
+          'Suivi de A à Z (acheteur, vendeur, prospect)',
           'Outil simple pour suivre vos contacts et ne jamais perdre le fil',
-          "Emails de relance pour les prospects qui n'ont plus donné de nouvelles",
           'Messages de suivi personnalisés à chaque étape',
         ],
+        exclusive: ['Emails de relance des prospects sans nouvelles'],
         result: 'Des clients qui reviennent vers vous pour leur prochain projet.',
       },
       {
         tag: 'CSM · Pack 3',
         name: 'Recommandation',
         recommended: false,
-        hook: 'Transformez chaque client en apporteur d\'affaires.',
-        price: '890€',
+        hook: 'Je transforme chaque client en apporteur d’affaires.',
+        price: '790€',
+        inherits: 'Tout le pack Fidélisation, et en plus :',
         items: [
-          'Tout ce qui est inclus dans le Pack Essentiel et le Pack Fidélisation',
-          'Emails réguliers pour rester présent dans la tête de vos anciens clients',
-          'Relances automatiques pour les contacts perdus de vue',
+          'Emails réguliers pour rester dans la tête de vos anciens clients',
+          'Relances automatiques des contacts perdus de vue',
+        ],
+        exclusive: [
+          'Système de parrainage : chaque client devient apporteur d’affaires',
           'Bilan mensuel de votre relation client',
         ],
         result: 'Un réseau de clients qui vous recommandent naturellement.',
       },
     ],
     combos: [
-      { name: 'Pack Starter + Pack Essentiel', original: '880€', price: '790€', save: '−90€', featured: false },
-      { name: 'Pack Croissance + Pack Fidélisation', original: '1 280€', price: '1 150€', save: '−130€', featured: true },
-      { name: 'Pack Premium + Pack Recommandation', original: '1 790€', price: '1 610€', save: '−180€', featured: false },
+      {
+        name: 'Pack Starter + Pack Essentiel',
+        original: '880€',
+        price: '750€',
+        save: '−130€',
+        featured: false,
+      },
+      {
+        name: 'Pack Croissance + Pack Fidélisation',
+        original: '1 280€',
+        price: '1 090€',
+        save: '−190€',
+        featured: true,
+        bonus: '1 campagne SMS offerte chaque mois',
+      },
+      {
+        name: 'Pack Premium + Pack Recommandation',
+        original: '1 740€',
+        price: '1 480€',
+        save: '−260€',
+        featured: false,
+      },
     ],
     modules: [
       { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€' },

@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Info, Star } from 'lucide-react'
-import { data, sectors, type SectorKey } from '@/lib/offers-data'
+import { Info, Star, Gift } from 'lucide-react'
+import { data, sectors, pricingNote, type SectorKey } from '@/lib/offers-data'
 import { FlipCard } from '@/components/flip-card'
 
 function PartHeader({ title }: { title: string }) {
@@ -73,15 +73,15 @@ export function OffersSection() {
       {/* Combos */}
       <PartHeader title="Offres combinées" />
       <p className="mb-5 text-[15px] leading-relaxed text-ink-muted">
-        Combinez une offre community management avec une offre relation client et bénéficiez d&apos;une réduction
-        automatique.
+        Combinez le community management et la relation client : jusqu&apos;à 15 % de réduction, et une campagne SMS
+        offerte chaque mois sur le combo recommandé.
       </p>
-      <div className="mb-12 flex flex-col gap-2.5">
+      <div className="mb-6 flex flex-col gap-2.5">
         {d.combos.map((combo) => (
           <div
             key={combo.name}
-            className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-cream-bg px-6 py-4 ${
-              combo.featured ? 'border-brand' : 'border-line'
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-6 py-4 ${
+              combo.featured ? 'border-brand bg-brand/[0.06]' : 'border-line bg-cream-bg'
             }`}
           >
             <div>
@@ -90,6 +90,12 @@ export function OffersSection() {
                 {combo.featured ? 'Combo recommandé' : 'Combo'}
               </p>
               <p className="text-sm font-medium text-ink">{combo.name}</p>
+              {combo.bonus && (
+                <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-teal">
+                  <Gift className="h-3 w-3" />
+                  {combo.bonus}
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-3">
               <span className="text-[13px] text-ink-muted line-through">{combo.original}</span>
@@ -103,9 +109,13 @@ export function OffersSection() {
           </div>
         ))}
       </div>
+      <p className="mb-12 text-xs text-ink-muted">{pricingNote}</p>
 
       {/* Modules */}
       <PartHeader title="Modules additionnels" />
+      <p className="mb-5 text-[15px] leading-relaxed text-ink-muted">
+        À la demande, en complément de votre offre. Facturés ponctuellement, sans abonnement.
+      </p>
       <div className="max-w-md rounded-3xl border border-line bg-cream-bg px-7 py-2">
         {d.modules.map((mod, i) => (
           <div
