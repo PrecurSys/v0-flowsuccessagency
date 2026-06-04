@@ -16,6 +16,9 @@ export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
   email: text("email").notNull(),
   name: text("name"),
+  businessName: text("business_name"),
+  sector: text("sector"),
+  details: text("details"),
   source: text("source").notNull().default("guide"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 })

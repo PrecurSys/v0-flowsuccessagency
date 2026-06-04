@@ -22,8 +22,8 @@ export function SiteFooter() {
             <Link href="/#offres" className="text-ink-muted transition-colors hover:text-ink">
               Offres
             </Link>
-            <Link href="/realisations" className="text-ink-muted transition-colors hover:text-ink">
-              Réalisations
+            <Link href="/#maquette" className="text-ink-muted transition-colors hover:text-ink">
+              Maquette offerte
             </Link>
             <Link href="/a-propos" className="text-ink-muted transition-colors hover:text-ink">
               À propos

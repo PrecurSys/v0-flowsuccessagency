@@ -11,14 +11,24 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
 
   const email = String(formData.get("email") ?? "").trim()
   const name = String(formData.get("name") ?? "").trim()
-  const source = String(formData.get("source") ?? "guide").trim()
+  const businessName = String(formData.get("businessName") ?? "").trim()
+  const sector = String(formData.get("sector") ?? "").trim()
+  const details = String(formData.get("details") ?? "").trim()
+  const source = String(formData.get("source") ?? "maquette").trim()
 
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return { ok: false, error: "Merci d’indiquer une adresse email valide." }
   }
 
   try {
-    await db.insert(leads).values({ email, name: name || null, source })
+    await db.insert(leads).values({
+      email,
+      name: name || null,
+      businessName: businessName || null,
+      sector: sector || null,
+      details: details || null,
+      source,
+    })
   } catch (err) {
     console.log("[v0] submitLead db error:", err)
     return { ok: false, error: "Une erreur est survenue. Merci de réessayer." }
@@ -35,8 +45,8 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
         body: JSON.stringify({
           from: "Marion <onboarding@resend.dev>",
           to: [to],
-          subject: "Nouveau téléchargement du guide",
-          text: `Nouveau lead (${source})\n\nEmail : ${email}\nNom : ${name || "—"}`,
+          subject: "Nouvelle demande de maquette",
+          text: `Nouvelle demande de maquette gratuite\n\nPrénom : ${name || "—"}\nEmail : ${email}\nActivité : ${businessName || "—"}\nSecteur : ${sector || "—"}\n\nMessage :\n${details || "—"}`,
         }),
       })
     } catch (err) {
