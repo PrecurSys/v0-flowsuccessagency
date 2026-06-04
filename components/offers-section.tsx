@@ -2,8 +2,29 @@
 
 import { useState } from 'react'
 import { Info, Star, Gift } from 'lucide-react'
-import { data, sectors, pricingNote, type SectorKey } from '@/lib/offers-data'
+import { data, sectors, pricingNote, type SectorKey, type Module } from '@/lib/offers-data'
 import { FlipCard } from '@/components/flip-card'
+
+function ModuleGroup({ title, modules }: { title: string; modules: Module[] }) {
+  return (
+    <div className="rounded-3xl border border-line bg-cream-bg px-7 py-3">
+      <p className="border-b border-line py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
+        {title}
+      </p>
+      {modules.map((mod, i) => (
+        <div
+          key={mod.label}
+          className={`flex items-center justify-between gap-3 py-2.5 ${
+            i < modules.length - 1 ? 'border-b border-line' : ''
+          }`}
+        >
+          <span className="text-[13px] text-ink">{mod.label}</span>
+          <span className="shrink-0 text-[13px] font-medium text-brand">{mod.price}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function PartHeader({ title }: { title: string }) {
   return (
@@ -116,18 +137,15 @@ export function OffersSection() {
       <p className="mb-5 text-[15px] leading-relaxed text-ink-muted">
         À la demande, en complément de votre offre. Facturés ponctuellement, sans abonnement.
       </p>
-      <div className="max-w-md rounded-3xl border border-line bg-cream-bg px-7 py-2">
-        {d.modules.map((mod, i) => (
-          <div
-            key={mod.label}
-            className={`flex items-center justify-between py-2.5 ${
-              i < d.modules.length - 1 ? 'border-b border-line' : ''
-            }`}
-          >
-            <span className="text-[13px] text-ink">{mod.label}</span>
-            <span className="text-[13px] font-medium text-brand">{mod.price}</span>
-          </div>
-        ))}
+      <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+        <ModuleGroup
+          title="Communication digitale"
+          modules={d.modules.filter((m) => m.kind === 'digital')}
+        />
+        <ModuleGroup
+          title="Supports physiques"
+          modules={d.modules.filter((m) => m.kind === 'print')}
+        />
       </div>
     </section>
   )

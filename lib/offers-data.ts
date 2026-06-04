@@ -26,6 +26,7 @@ export type Combo = {
 export type Module = {
   label: string
   price: string
+  kind: 'digital' | 'print'
 }
 
 export type SectorData = {
@@ -171,10 +172,10 @@ export const data: Record<SectorKey, SectorData> = {
       },
     ],
     modules: [
-      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€' },
-      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€' },
-      { label: 'Flyers / Cartes de visite', price: 'sur devis' },
-      { label: 'Goodies personnalisés', price: 'sur devis' },
+      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€', kind: 'digital' },
+      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€', kind: 'digital' },
+      { label: 'Flyers / Cartes de visite', price: 'sur devis', kind: 'print' },
+      { label: 'Goodies personnalisés', price: 'sur devis', kind: 'print' },
     ],
   },
   realestate: {
@@ -307,10 +308,10 @@ export const data: Record<SectorKey, SectorData> = {
       },
     ],
     modules: [
-      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€' },
-      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€' },
-      { label: 'Flyers / Cartes de visite', price: 'sur devis' },
-      { label: 'Goodies personnalisés', price: 'sur devis' },
+      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€', kind: 'digital' },
+      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€', kind: 'digital' },
+      { label: 'Flyers / Cartes de visite', price: 'sur devis', kind: 'print' },
+      { label: 'Goodies personnalisés', price: 'sur devis', kind: 'print' },
     ],
   },
 }

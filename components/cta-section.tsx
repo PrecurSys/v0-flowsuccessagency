@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 export function CtaSection() {
@@ -7,11 +8,15 @@ export function CtaSection() {
         Prêt à vous lancer ?
       </h2>
       <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-gold">
-        Un premier rendez-vous gratuit de 30 minutes pour faire le point sur vos besoins.
+        Un premier rendez-vous gratuit d&apos;1 heure pour faire le point sur vos besoins et construire ensemble votre
+        stratégie.
       </p>
-      <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-8 py-3.5 text-[15px] font-medium text-brand transition-opacity hover:opacity-90">
+      <Link
+        href="/rendez-vous"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-8 py-3.5 text-[15px] font-medium text-brand transition-opacity hover:opacity-90"
+      >
         Prendre rendez-vous <ArrowRight className="h-4 w-4" />
-      </button>
+      </Link>
     </section>
   )
 }
