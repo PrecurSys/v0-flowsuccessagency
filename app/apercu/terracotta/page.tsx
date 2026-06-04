@@ -1,5 +1,6 @@
 import { HomeContent } from '@/components/home-content'
 import { PaletteSwitcher } from '@/components/palette-switcher'
+import { palettes } from '@/lib/palettes'
 
 export const metadata = {
   title: 'Aperçu — Palette Terracotta',
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div className="theme-terracotta">
+    <div style={palettes.terracotta}>
       <PaletteSwitcher active="terracotta" />
       <main className="min-h-screen bg-background">
         <HomeContent />

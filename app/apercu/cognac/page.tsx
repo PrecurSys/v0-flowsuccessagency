@@ -1,5 +1,6 @@
 import { HomeContent } from '@/components/home-content'
 import { PaletteSwitcher } from '@/components/palette-switcher'
+import { palettes } from '@/lib/palettes'
 
 export const metadata = {
   title: 'Aperçu — Palette Cognac doré',
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div className="theme-cognac">
+    <div style={palettes.cognac}>
       <PaletteSwitcher active="cognac" />
       <main className="min-h-screen bg-background">
         <HomeContent />
