@@ -11,3 +11,11 @@ export const bookingRequests = pgTable("booking_requests", {
   status: text("status").notNull().default("new"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 })
+
+export const leads = pgTable("leads", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  name: text("name"),
+  source: text("source").notNull().default("guide"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+})

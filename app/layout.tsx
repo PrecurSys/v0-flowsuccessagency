@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Playfair_Display, DM_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { CookieBanner } from '@/components/cookie-banner'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="fr" className={`bg-background ${playfair.variable} ${dmSans.variable}`}>
       <body className="font-sans antialiased">
         {children}
+        <CookieBanner />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

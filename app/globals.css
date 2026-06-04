@@ -4,12 +4,13 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand palette — espresso · lavender · porcelain */
-  --brand: #6b5b95; /* lavender (assez profond pour le contraste) */
-  --brand-dark: #524579; /* lavender foncé */
+  /* Brand palette — espresso (principal) · lavender (accent) · porcelain */
+  --brand: #4a3f35; /* espresso (couleur principale : marque, boutons) */
+  --brand-dark: #2d2620; /* espresso profond */
   --brand-deep: #2d2620; /* espresso (sections sombres) */
-  --gold: #c4bbe0; /* lavender clair (accent) */
-  --lavender: #c4bbe0;
+  --gold: #8b7fb0; /* lavender moyen (accent) */
+  --lavender: #8b7fb0;
+  --lavender-soft: #c4bbe0; /* lavender clair */
   --oak: #e7e0d3; /* porcelain plus chaud */
   --cream: #faf8f3; /* porcelain clair */
   --cream-bg: #f3efe7; /* porcelain */
@@ -98,6 +99,7 @@
   --color-brand-deep: var(--brand-deep);
   --color-gold: var(--gold);
   --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
   --color-oak: var(--oak);
   --color-cream: var(--cream);
   --color-cream-bg: var(--cream-bg);

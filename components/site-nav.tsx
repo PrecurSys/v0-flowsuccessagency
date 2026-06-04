@@ -19,6 +19,12 @@ export function SiteNav() {
           Offres
         </Link>
         <Link
+          href="/realisations"
+          className="hidden text-[13px] text-ink-muted transition-colors hover:text-ink sm:block"
+        >
+          Réalisations
+        </Link>
+        <Link
           href="/a-propos"
           className="hidden text-[13px] text-ink-muted transition-colors hover:text-ink sm:block"
         >
