@@ -4,20 +4,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand palette */
-  --brand: #c47b2b;
-  --brand-dark: #8a5c2a;
-  --brand-deep: #3d1c0a;
-  --gold: #e8c98a;
-  --cream: #fff8ee;
-  --cream-bg: #faf6f0;
-  --ink: #1a0e05;
-  --ink-muted: #7a6150;
-  --line: #e8ddd4;
-  --teal: #1d9e75;
+  /* Brand palette — poppy blue · lavender · porcelain cream · espresso · pale oak */
+  --brand: #3d5a98; /* poppy blue */
+  --brand-dark: #2b4374; /* deep poppy blue */
+  --brand-deep: #2a221c; /* espresso (dark sections) */
+  --gold: #b6b4da; /* lavender (accent) */
+  --lavender: #b6b4da;
+  --oak: #e3dacb; /* pale oak */
+  --cream: #fbf9f4; /* porcelain cream (light) */
+  --cream-bg: #f4f0e7; /* porcelain cream */
+  --ink: #2a221c; /* espresso */
+  --ink-muted: #6f665b;
+  --line: #e3dacb; /* pale oak */
+  --teal: #2f8f6e;
 
   --background: #ffffff;
-  --foreground: #1a0e05;
+  --foreground: #2a221c;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -95,6 +97,8 @@
   --color-brand-dark: var(--brand-dark);
   --color-brand-deep: var(--brand-deep);
   --color-gold: var(--gold);
+  --color-lavender: var(--lavender);
+  --color-oak: var(--oak);
   --color-cream: var(--cream);
   --color-cream-bg: var(--cream-bg);
   --color-ink: var(--ink);

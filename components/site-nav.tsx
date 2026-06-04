@@ -3,11 +3,13 @@ import Link from 'next/link'
 export function SiteNav() {
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-line bg-background/90 px-6 py-4 backdrop-blur-md md:px-12">
-      <Link href="/" className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand font-serif text-base text-cream">
-          M
-        </div>
-        <span className="text-[15px] font-medium text-ink">Marion</span>
+      <Link href="/" className="flex flex-col leading-none">
+        <span className="font-serif text-xl text-ink">
+          Marion<span className="text-brand">.</span>
+        </span>
+        <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.22em] text-ink-muted sm:block">
+          Community management &amp; relation client
+        </span>
       </Link>
       <div className="flex items-center gap-5 md:gap-7">
         <Link

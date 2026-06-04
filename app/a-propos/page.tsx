@@ -7,14 +7,14 @@ import { SiteFooter } from '@/components/site-footer'
 export const metadata: Metadata = {
   title: 'À propos — Marion · Community management & relation client',
   description:
-    "Marion, community manager et spécialiste de la relation client à Montpellier. Découvrez son approche pour aider les indépendants à grandir.",
+    "Marion, community manager et spécialiste de la relation client à Montpellier. Découvrez son approche pour donner de la visibilité aux indépendants et fidéliser leurs clients.",
 }
 
 const values = [
   {
     icon: Heart,
     title: 'Proximité',
-    text: 'Je travaille avec un nombre limité de clients pour rester disponible et impliquée dans chaque projet.',
+    text: 'Je travaille avec un nombre limité de clients pour rester disponible et réellement impliquée dans votre projet.',
   },
   {
     icon: Sparkles,
@@ -36,30 +36,39 @@ export default function AProposPage() {
       {/* Intro */}
       <section className="mx-auto max-w-5xl px-6 pb-12 pt-16 md:px-12 md:pt-24">
         <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.15em] text-brand">À propos</p>
-        <div className="grid items-center gap-10 md:grid-cols-[1fr_1.3fr]">
-          <div className="flex flex-col items-center gap-4 rounded-3xl border border-line bg-cream-bg/60 px-8 py-12 text-center">
-            <div className="flex h-28 w-28 items-center justify-center rounded-full bg-brand font-serif text-5xl text-cream">
-              M
+        <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex flex-col gap-4">
+            <div className="overflow-hidden rounded-3xl border border-line">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/marion-portrait.jpg"
+                alt="Marion, community manager et spécialiste de la relation client à Montpellier"
+                className="aspect-[3/4] w-full object-cover"
+              />
             </div>
-            <p className="font-serif text-2xl text-ink">Marion</p>
-            <p className="text-[13px] text-ink-muted">
-              Community management &amp; relation client
-              <br />
-              Montpellier &amp; alentours
-            </p>
+            <div className="text-center">
+              <p className="font-serif text-2xl text-ink">
+                Marion<span className="text-brand">.</span>
+              </p>
+              <p className="mt-1 text-[13px] text-ink-muted">
+                Community management &amp; relation client
+                <br />
+                Montpellier &amp; alentours
+              </p>
+            </div>
           </div>
           <div>
             <h1 className="text-balance font-serif text-3xl leading-tight text-ink md:text-[38px]">
-              Aider les indépendants à se faire voir, et surtout à fidéliser.
+              Votre activité mérite d&apos;être vue, choisie et recommandée.
             </h1>
             <p className="mt-5 text-pretty text-[15px] leading-relaxed text-ink-muted">
-              Derrière chaque commerce, chaque salon, chaque agence, il y a une personne passionnée par son métier — mais
-              qui n&apos;a pas le temps de gérer en plus sa communication. C&apos;est là que j&apos;interviens.
+              Vous êtes passionné par votre métier, et vous le faites bien. Mais le faire savoir, créer du lien avec vos
+              clients, leur donner envie de revenir et de parler de vous… c&apos;est un métier à part entière. Le mien.
             </p>
             <p className="mt-4 text-pretty text-[15px] leading-relaxed text-ink-muted">
-              J&apos;accompagne les professionnels indépendants pour transformer leur présence en ligne en véritable
-              moteur de croissance : attirer de nouveaux clients grâce au community management, puis les fidéliser et les
-              transformer en ambassadeurs grâce à une relation client attentive et personnalisée.
+              Mon rôle, c&apos;est de prendre ce poids de vos épaules : rendre votre activité visible auprès des bonnes
+              personnes, puis transformer cette visibilité en clients fidèles qui reviennent et qui vous recommandent.
+              Vous gardez votre énergie pour ce que vous savez faire de mieux.
             </p>
           </div>
         </div>
@@ -67,20 +76,24 @@ export default function AProposPage() {
 
       <div className="mx-auto h-px max-w-5xl bg-line" />
 
-      {/* Mon histoire */}
+      {/* Mon approche */}
       <section className="mx-auto max-w-3xl px-6 py-14 md:px-12">
-        <h2 className="font-serif text-2xl text-ink md:text-[28px]">Mon parcours</h2>
+        <h2 className="font-serif text-2xl text-ink md:text-[28px]">Ma vision</h2>
         <div className="mt-5 flex flex-col gap-4 text-pretty text-[15px] leading-relaxed text-ink-muted">
           <p>
-            Passionnée par les réseaux sociaux et la relation humaine, j&apos;ai construit mon approche autour
-            d&apos;une conviction simple : la visibilité ne suffit pas. Ce qui compte vraiment, c&apos;est de créer un
-            lien durable entre une entreprise et ses clients.
+            J&apos;ai construit mon approche autour d&apos;une conviction simple : la visibilité ne suffit pas. Ce qui
+            compte vraiment, c&apos;est de créer un lien durable entre une entreprise et ses clients — celui qui fait
+            qu&apos;on revient, qu&apos;on en parle autour de soi, qu&apos;on devient fidèle.
           </p>
           <p>
-            Au fil de mes collaborations avec des coffee shops, des salons de beauté, des boutiques de mode et des
-            mandataires immobiliers, j&apos;ai affiné une méthode complète qui relie le community management à la
-            relation client — pour que chaque euro investi en visibilité se transforme en clients qui reviennent et qui
-            recommandent.
+            Les coffee shops, les salons de beauté, les boutiques de mode, l&apos;immobilier : ce sont des univers qui me
+            passionnent. J&apos;aime leur exigence, leur sens du détail et la place qu&apos;ils accordent à la relation
+            humaine. C&apos;est pour ces métiers-là que j&apos;ai imaginé une méthode complète, qui relie le community
+            management à la relation client.
+          </p>
+          <p>
+            L&apos;objectif est toujours le même : que chaque euro investi en visibilité se transforme en clients qui
+            reviennent et qui recommandent — pas en likes qui ne rapportent rien.
           </p>
           <p className="italic text-ink">
             « Mon objectif n&apos;est pas de vous faire poster plus, mais de vous faire grandir mieux. »
@@ -114,7 +127,7 @@ export default function AProposPage() {
         <h2 className="mx-auto max-w-xl text-balance font-serif text-2xl text-cream md:text-3xl">
           Envie d&apos;en discuter autour d&apos;un café ?
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-relaxed text-gold">
+        <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-relaxed text-cream/85">
           Le premier rendez-vous d&apos;1 heure est offert, sans engagement.
         </p>
         <Link

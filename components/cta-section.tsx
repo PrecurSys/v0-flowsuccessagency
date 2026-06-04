@@ -7,7 +7,7 @@ export function CtaSection() {
       <h2 className="mx-auto max-w-2xl text-balance font-serif text-3xl text-cream md:text-4xl">
         Prêt à vous lancer ?
       </h2>
-      <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-gold">
+      <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-cream/85">
         Un premier rendez-vous gratuit d&apos;1 heure pour faire le point sur vos besoins et construire ensemble votre
         stratégie.
       </p>
