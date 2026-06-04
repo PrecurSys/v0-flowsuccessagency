@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const highlights = [
   { icon: Clock, title: '1 heure', text: 'Le temps d’échanger en profondeur sur votre activité et vos objectifs.' },
   { icon: Gift, title: 'Offert', text: 'Le premier rendez-vous est gratuit et sans engagement.' },
-  { icon: MapPin, title: 'En présentiel', text: 'À Montpellier et alentours, ou en visio si vous préférez.' },
+  { icon: MapPin, title: 'En présentiel', text: 'Chez vous ou autour d’un café, à Montpellier et alentours.' },
 ]
 
 export default function RendezVousPage() {

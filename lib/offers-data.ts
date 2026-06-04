@@ -25,6 +25,8 @@ export type Combo = {
 
 export type Module = {
   label: string
+  /** Bénéfice court, orienté résultat */
+  benefit: string
   price: string
   kind: 'digital' | 'print'
 }
@@ -172,10 +174,30 @@ export const data: Record<SectorKey, SectorData> = {
       },
     ],
     modules: [
-      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€', kind: 'digital' },
-      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€', kind: 'digital' },
-      { label: 'Flyers / Cartes de visite', price: 'sur devis', kind: 'print' },
-      { label: 'Goodies personnalisés', price: 'sur devis', kind: 'print' },
+      {
+        label: 'Campagne SMS',
+        benefit: 'Remplissez vos creux et annoncez vos offres en quelques minutes.',
+        price: '120€',
+        kind: 'digital',
+      },
+      {
+        label: 'Newsletter',
+        benefit: 'Gardez le lien avec vos clients et donnez-leur envie de revenir.',
+        price: 'à partir de 150€',
+        kind: 'digital',
+      },
+      {
+        label: 'Flyers & cartes de visite',
+        benefit: 'Des supports à votre image, prêts à distribuer en boutique.',
+        price: 'sur devis',
+        kind: 'print',
+      },
+      {
+        label: 'Goodies personnalisés',
+        benefit: 'Marquez les esprits avec des objets qui font parler de vous.',
+        price: 'sur devis',
+        kind: 'print',
+      },
     ],
   },
   realestate: {
@@ -308,10 +330,30 @@ export const data: Record<SectorKey, SectorData> = {
       },
     ],
     modules: [
-      { label: 'Campagne SMS (ponctuelle & saisonnière)', price: '120€', kind: 'digital' },
-      { label: 'Newsletter (ponctuelle & saisonnière)', price: 'à partir de 150€', kind: 'digital' },
-      { label: 'Flyers / Cartes de visite', price: 'sur devis', kind: 'print' },
-      { label: 'Goodies personnalisés', price: 'sur devis', kind: 'print' },
+      {
+        label: 'Campagne SMS',
+        benefit: 'Prévenez vos contacts dès qu’un bien correspond à leur recherche.',
+        price: '120€',
+        kind: 'digital',
+      },
+      {
+        label: 'Newsletter',
+        benefit: 'Restez présent auprès de vos prospects et anciens clients.',
+        price: 'à partir de 150€',
+        kind: 'digital',
+      },
+      {
+        label: 'Flyers & cartes de visite',
+        benefit: 'Des supports pro pour vos prospections et boîtages.',
+        price: 'sur devis',
+        kind: 'print',
+      },
+      {
+        label: 'Goodies personnalisés',
+        benefit: 'Des attentions qui marquent vos clients après une vente.',
+        price: 'sur devis',
+        kind: 'print',
+      },
     ],
   },
 }

@@ -54,14 +54,8 @@ export function BookingForm() {
             <option value="other">Autre</option>
           </select>
         </Field>
-        <Field label="Format souhaité" htmlFor="format">
-          <select id="format" name="format" className={inputClass} defaultValue="">
-            <option value="" disabled>
-              Choisir…
-            </option>
-            <option value="presentiel">En présentiel (Montpellier)</option>
-            <option value="visio">En visio</option>
-          </select>
+        <Field label="Ville / secteur" htmlFor="city">
+          <input id="city" name="city" type="text" className={inputClass} placeholder="Montpellier, Lattes…" />
         </Field>
       </div>
 

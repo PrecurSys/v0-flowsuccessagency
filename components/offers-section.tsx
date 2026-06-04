@@ -12,15 +12,18 @@ function ModuleGroup({ title, modules }: { title: string; modules: Module[] }) {
         {title}
       </p>
       {modules.map((mod, i) => (
-        <div
-          key={mod.label}
-          className={`flex items-center justify-between gap-3 py-2.5 ${
-            i < modules.length - 1 ? 'border-b border-line' : ''
-          }`}
-        >
-          <span className="text-[13px] text-ink">{mod.label}</span>
-          <span className="shrink-0 text-[13px] font-medium text-brand">{mod.price}</span>
-        </div>
+          <div
+            key={mod.label}
+            className={`flex items-start justify-between gap-3 py-3 ${
+              i < modules.length - 1 ? 'border-b border-line' : ''
+            }`}
+          >
+            <div>
+              <p className="text-[13px] font-medium text-ink">{mod.label}</p>
+              <p className="mt-0.5 text-[12px] leading-snug text-ink-muted">{mod.benefit}</p>
+            </div>
+            <span className="shrink-0 text-[13px] font-medium text-brand">{mod.price}</span>
+          </div>
       ))}
     </div>
   )

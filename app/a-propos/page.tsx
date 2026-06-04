@@ -59,7 +59,7 @@ export default function AProposPage() {
             <p className="mt-4 text-pretty text-[15px] leading-relaxed text-ink-muted">
               J&apos;accompagne les professionnels indépendants pour transformer leur présence en ligne en véritable
               moteur de croissance : attirer de nouveaux clients grâce au community management, puis les fidéliser et les
-              transformer en ambassadeurs grâce à une relation client soignée.
+              transformer en ambassadeurs grâce à une relation client attentive et personnalisée.
             </p>
           </div>
         </div>
