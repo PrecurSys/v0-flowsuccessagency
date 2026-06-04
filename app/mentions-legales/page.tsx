@@ -27,7 +27,7 @@ export default function MentionsLegalesPage() {
           <br />
           Téléphone : [votre téléphone]
           <br />
-          SIRET : [numéro SIRET]
+          SIRET : en cours d&apos;immatriculation auprès de l&apos;INPI
           <br />
           TVA : non applicable, article 293 B du CGI
         </p>

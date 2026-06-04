@@ -21,18 +21,19 @@ export function MockupRequest() {
             Offert, sans engagement
           </p>
           <h2 className="text-pretty font-serif text-3xl leading-tight md:text-4xl">
-            Pas encore convaincue&nbsp;? Recevez une maquette de votre compte
+            Pas encore convaincue&nbsp;? Recevez une maquette adaptée à votre secteur
           </h2>
           <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-cream/80">
             Plutôt que de vous demander de me faire confiance sur parole, je préfère vous montrer.
             Dites-moi quelques mots sur votre activité&nbsp;: je vous prépare une maquette
-            personnalisée d&apos;un post et d&apos;une story, à votre image.
+            personnalisée qui illustre l&apos;ensemble de mes offres&nbsp;— posts, stories et
+            ligne éditoriale&nbsp;— déclinées pour votre secteur.
           </p>
           <ul className="mt-6 flex flex-col gap-2.5">
             {[
-              "Un aperçu concret, pensé pour votre univers",
+              "Des exemples concrets sur toutes les offres, pas juste un visuel",
+              "Pensée pour votre secteur et votre univers",
               "Aucune obligation : vous voyez avant de décider",
-              "Une réponse sous quelques jours",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-[14px] text-cream/90">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-lavender-soft" strokeWidth={2.5} />
