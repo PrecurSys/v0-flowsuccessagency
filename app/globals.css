@@ -4,22 +4,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand palette — poppy blue · lavender · porcelain cream · espresso · pale oak */
-  --brand: #3d5a98; /* poppy blue */
-  --brand-dark: #2b4374; /* deep poppy blue */
-  --brand-deep: #2a221c; /* espresso (dark sections) */
-  --gold: #b6b4da; /* lavender (accent) */
-  --lavender: #b6b4da;
-  --oak: #e3dacb; /* pale oak */
-  --cream: #fbf9f4; /* porcelain cream (light) */
-  --cream-bg: #f4f0e7; /* porcelain cream */
-  --ink: #2a221c; /* espresso */
-  --ink-muted: #6f665b;
-  --line: #e3dacb; /* pale oak */
+  /* Brand palette — espresso · lavender · porcelain */
+  --brand: #6b5b95; /* lavender (assez profond pour le contraste) */
+  --brand-dark: #524579; /* lavender foncé */
+  --brand-deep: #2d2620; /* espresso (sections sombres) */
+  --gold: #c4bbe0; /* lavender clair (accent) */
+  --lavender: #c4bbe0;
+  --oak: #e7e0d3; /* porcelain plus chaud */
+  --cream: #faf8f3; /* porcelain clair */
+  --cream-bg: #f3efe7; /* porcelain */
+  --ink: #2d2620; /* espresso */
+  --ink-muted: #6e655b;
+  --line: #e7e0d3; /* porcelain */
   --teal: #2f8f6e;
 
   --background: #ffffff;
-  --foreground: #2a221c;
+  --foreground: #2d2620;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
