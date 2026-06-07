@@ -4,23 +4,23 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand palette — espresso (principal) · lavender (accent) · porcelain */
-  --brand: #4a3f35; /* espresso (couleur principale : marque, boutons) */
-  --brand-dark: #2d2620; /* espresso profond */
-  --brand-deep: #2d2620; /* espresso (sections sombres) */
-  --gold: #8b7fb0; /* lavender moyen (accent) */
-  --lavender: #8b7fb0;
-  --lavender-soft: #c4bbe0; /* lavender clair */
-  --oak: #e7e0d3; /* porcelain plus chaud */
-  --cream: #faf8f3; /* porcelain clair */
-  --cream-bg: #f3efe7; /* porcelain */
-  --ink: #2d2620; /* espresso */
-  --ink-muted: #6e655b;
-  --line: #e7e0d3; /* porcelain */
+  /* Brand palette — Terracotta : espresso · terracotta · porcelaine */
+  --brand: #c4522c; /* terracotta (couleur d'accent : marque, boutons, CTA) */
+  --brand-dark: #a23e1f; /* terracotta profond */
+  --brand-deep: #2c1810; /* espresso (sections sombres) */
+  --gold: #c4522c; /* accent = terracotta */
+  --lavender: #c4522c;
+  --lavender-soft: #e8a98c; /* terracotta clair */
+  --oak: #e8ddd0; /* porcelaine plus chaud */
+  --cream: #faf6f0; /* porcelaine clair */
+  --cream-bg: #f5f0e8; /* blanc porcelaine */
+  --ink: #2c1810; /* espresso (texte) */
+  --ink-muted: #6e5a4a;
+  --line: #e8ddd0; /* porcelaine */
   --teal: #2f8f6e;
 
   --background: #ffffff;
-  --foreground: #2d2620;
+  --foreground: #2c1810;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
