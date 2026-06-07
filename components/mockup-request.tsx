@@ -85,10 +85,9 @@ export function MockupRequest() {
                 <option value="" disabled>
                   Votre secteur…
                 </option>
-                <option>Coffee shop / Restaurant</option>
-                <option>Salon de beauté / Bien-être</option>
-                <option>Boutique / Mode</option>
+                <option>Commerce de proximité</option>
                 <option>Mandataire immobilier</option>
+                <option>Agence</option>
                 <option>Autre</option>
               </select>
               <textarea
