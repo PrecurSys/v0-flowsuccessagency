@@ -60,9 +60,9 @@ export function MockupRequest() {
               <p className="font-serif text-lg">Demander ma maquette gratuite</p>
               <input
                 type="text"
-                name="company"
+                name="fax_number"
                 tabIndex={-1}
-                autoComplete="off"
+                autoComplete="new-password"
                 className="hidden"
                 aria-hidden="true"
               />

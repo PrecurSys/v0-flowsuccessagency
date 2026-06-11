@@ -22,7 +22,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
   const message = String(formData.get("message") ?? "").trim()
 
   // Honeypot anti-spam
-  if (String(formData.get("company") ?? "").trim() !== "") {
+  if (String(formData.get("fax_number") ?? "").trim() !== "") {
     return { status: "success" }
   }
 

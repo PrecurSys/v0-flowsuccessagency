@@ -7,7 +7,7 @@ export type LeadState = { ok: boolean; error?: string }
 
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   // Honeypot anti-spam
-  if (formData.get("company")) return { ok: true }
+  if (formData.get("fax_number")) return { ok: true }
 
   const email = String(formData.get("email") ?? "").trim()
   const name = String(formData.get("name") ?? "").trim()
