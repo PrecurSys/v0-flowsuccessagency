@@ -228,6 +228,21 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Proof card hover */
+.proof-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.proof-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Parallax subtle */
+.parallax-subtle {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
 /* Flip card 3D */
 .flip-perspective {
   perspective: 1200px;
