@@ -1,37 +1,49 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CalendarCheck, Lightbulb, Rocket, TrendingUp } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ScrollReveal } from '@/components/scroll-reveal'
 
 const steps = [
   {
-    icon: CalendarCheck,
     number: '01',
+    label: 'Étape n°1',
     title: 'Premier échange',
-    text: 'Un rendez-vous pour comprendre votre activité, vos clients, vos besoins et vos priorités.',
+    text: 'Un rendez-vous pour comprendre votre activité, vos clients, vos besoins et vos priorités. On pose les bases ensemble.',
+    tags: ['Audit gratuit', 'Objectifs', 'Écoute'],
+    image: '/images/steps/step-01.png',
   },
   {
-    icon: Lightbulb,
     number: '02',
+    label: 'Étape n°2',
     title: 'Recommandations',
-    text: 'Je vous propose les actions selon votre situation, votre secteur et vos objectifs.',
+    text: 'Je vous propose les actions adaptées à votre situation, votre secteur et vos objectifs. Pas de formule toute faite.',
+    tags: ['Stratégie', 'Plan d\'action', 'Sur-mesure'],
+    image: '/images/steps/step-02.png',
   },
   {
-    icon: Rocket,
     number: '03',
+    label: 'Étape n°3',
     title: 'Mise en place',
-    text: 'Je prends en main les contenus ou les actions définies ensemble, avec une organisation claire.',
+    text: 'Je prends en main les contenus et les actions définies ensemble, avec une organisation claire et un planning partagé.',
+    tags: ['Création', 'Organisation', 'Lancement'],
+    image: '/images/steps/step-03.png',
   },
   {
-    icon: TrendingUp,
     number: '04',
+    label: 'Étape n°4',
     title: 'Suivi',
     text: 'Vous recevez des points réguliers pour suivre ce qui avance, comprendre ce qui fonctionne et ajuster si besoin.',
+    tags: ['Bilan mensuel', 'Ajustements', 'Résultats'],
+    image: '/images/steps/step-04.png',
   },
 ]
 
 export function HowItWorks() {
+  const [active, setActive] = useState(0)
+  const step = steps[active]
+
   return (
     <section className="bg-background px-6 py-16 md:px-12 md:py-20">
       <div className="mx-auto max-w-5xl">
@@ -45,27 +57,76 @@ export function HowItWorks() {
           </h2>
         </ScrollReveal>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => {
-            const Icon = step.icon
-            return (
-              <ScrollReveal key={step.number} delay={i * 100}>
-                <div className="card-hover rounded-2xl border border-line bg-cream-bg p-5">
-                  <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10">
-                      <Icon className="h-4 w-4 text-brand" strokeWidth={1.8} />
-                    </div>
-                    <span className="font-serif text-2xl text-brand/40" aria-hidden="true">{step.number}</span>
-                  </div>
-                  <h3 className="mb-1.5 text-[14px] font-medium text-ink">{step.title}</h3>
-                  <p className="text-[12px] leading-relaxed text-ink-muted">{step.text}</p>
-                </div>
-              </ScrollReveal>
-            )
-          })}
-        </div>
+        {/* Card Anthéa-style */}
+        <ScrollReveal>
+          <div className="overflow-hidden rounded-[18px] bg-brand">
+            <div className="flex flex-col md:flex-row md:h-[400px]">
 
-        <ScrollReveal className="mt-10 flex justify-center" delay={450}>
+              {/* Left — Image */}
+              <div className="relative h-[240px] w-full shrink-0 overflow-hidden md:h-full md:w-[42%]">
+                {steps.map((s, i) => (
+                  <img
+                    key={s.number}
+                    src={s.image}
+                    alt={s.title}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                      i === active ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Right — Content */}
+              <div className="flex flex-1 flex-col justify-between gap-6 p-6 md:p-10">
+
+                {/* Step pills */}
+                <div className="flex flex-wrap gap-2">
+                  {steps.map((s, i) => (
+                    <button
+                      key={s.number}
+                      onClick={() => setActive(i)}
+                      className={`cursor-pointer rounded-[5px] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                        i === active
+                          ? 'bg-cream text-brand-deep'
+                          : 'bg-white/15 text-cream/60 hover:bg-white/25 hover:text-cream/80'
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Title + description */}
+                <div className="flex-1">
+                  <h3
+                    key={step.number}
+                    className="mb-4 font-serif text-[28px] font-light leading-tight text-cream md:text-[36px]"
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="max-w-md text-[15px] leading-relaxed text-cream/85">
+                    {step.text}
+                  </p>
+                </div>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {step.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-cream/90 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-brand-deep" aria-hidden="true"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal className="mt-10 flex justify-center" delay={200}>
           <Link
             href="/offres"
             className="btn-hover inline-flex items-center gap-2 rounded-full border border-brand px-7 py-3 text-[14px] font-medium text-brand transition-colors hover:bg-brand hover:text-cream"
