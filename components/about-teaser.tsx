@@ -1,24 +1,29 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { ScrollReveal } from '@/components/scroll-reveal'
 
 export function AboutTeaser() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-10 md:px-12 md:py-14">
+    <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr]">
-        <div className="overflow-hidden rounded-3xl border border-line">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/marion-portrait.jpg"
-            alt="Marion Junique — Flow Success Agency"
-            className="aspect-[3/4] w-full object-cover"
-          />
-        </div>
+        <ScrollReveal>
+          <div className="overflow-hidden rounded-3xl border border-line">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/marion-portrait.jpg"
+              alt="Marion Junique — Flow Success Agency"
+              className="aspect-[3/4] w-full object-cover"
+            />
+          </div>
+        </ScrollReveal>
 
-        <div>
+        <ScrollReveal delay={150}>
           <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">
             À propos
           </p>
-          <h2 className="text-balance font-serif text-2xl leading-tight text-ink md:text-[30px]">
+          <h2 className="text-balance font-serif text-[26px] leading-tight tracking-[-1px] text-ink md:text-[32px]">
             La visibilité ne suffit pas.
             <br />
             Ce qui fait grandir un business,
@@ -38,11 +43,11 @@ export function AboutTeaser() {
           </p>
           <Link
             href="/a-propos"
-            className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-brand transition-opacity hover:opacity-80"
+            className="btn-hover mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-brand"
           >
             En savoir plus <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   )

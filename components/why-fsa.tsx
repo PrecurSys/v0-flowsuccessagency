@@ -1,4 +1,7 @@
+'use client'
+
 import { User, Layers, BarChart2, MapPin } from 'lucide-react'
+import { ScrollReveal } from '@/components/scroll-reveal'
 
 const reasons = [
   {
@@ -25,27 +28,29 @@ const reasons = [
 
 export function WhyFSA() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-10 md:px-12 md:py-14">
-      <div className="mb-10 text-center">
+    <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
+      <ScrollReveal className="mb-10 text-center">
         <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.15em] text-ink-muted">
           Pourquoi Flow Success Agency
         </p>
-        <h2 className="text-balance font-serif text-2xl leading-tight text-ink md:text-[28px]">
+        <h2 className="text-balance font-serif text-[26px] leading-tight tracking-[-1px] text-ink md:text-[32px]">
           Ce qui nous différencie.
         </h2>
-      </div>
+      </ScrollReveal>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        {reasons.map((reason) => {
+        {reasons.map((reason, i) => {
           const Icon = reason.icon
           return (
-            <div key={reason.title} className="rounded-3xl border border-line bg-cream-bg/60 p-7">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand/10">
-                <Icon className="h-5 w-5 text-brand" strokeWidth={1.8} />
+            <ScrollReveal key={reason.title} delay={i * 100}>
+              <div className="card-hover rounded-3xl border border-line bg-cream-bg/60 p-7">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand/10">
+                  <Icon className="h-5 w-5 text-brand" strokeWidth={1.8} />
+                </div>
+                <h3 className="mb-2 text-[15px] font-medium text-ink">{reason.title}</h3>
+                <p className="text-[14px] leading-relaxed text-ink-muted">{reason.text}</p>
               </div>
-              <h3 className="mb-2 text-[15px] font-medium text-ink">{reason.title}</h3>
-              <p className="text-[14px] leading-relaxed text-ink-muted">{reason.text}</p>
-            </div>
+            </ScrollReveal>
           )
         })}
       </div>

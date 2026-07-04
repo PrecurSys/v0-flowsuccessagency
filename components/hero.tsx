@@ -1,49 +1,53 @@
+'use client'
+
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Calendar } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    requestAnimationFrame(() => el.classList.add('is-visible'))
+  }, [])
+
   return (
-    <section className="bg-background px-6 py-10 md:px-12 md:py-14">
-      <div className="mx-auto max-w-5xl">
-        <div className="grid items-stretch gap-5 md:grid-cols-2">
+    <section
+      ref={sectionRef}
+      className="hero-section relative overflow-hidden bg-cream px-6 py-20 md:px-12 md:py-28"
+    >
+      {/* Decorative background shape */}
+      <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-brand/[0.04] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-brand/[0.03] blur-2xl" />
 
-          {/* Carte gauche — hook */}
-          <div className="flex flex-col rounded-3xl bg-brand p-8 md:p-10">
-            <h1 className="text-balance font-serif text-[28px] leading-tight text-cream md:text-[32px]">
-              La visibilité attire. La fidélité fait vivre un business.
-            </h1>
-            <p className="mt-4 flex-1 text-pretty text-[15px] leading-relaxed text-cream/80">
-              Vous tenez un commerce de proximité ou vous êtes professionnel de
-              l&apos;immobilier&nbsp;? Je vous aide à être visible, à faire revenir vos clients
-              et à en faire vos meilleurs ambassadeurs.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/offres"
-                className="inline-flex items-center gap-2 rounded-full bg-cream px-7 py-3 text-[14px] font-medium text-brand transition-opacity hover:opacity-90"
-              >
-                Voir les offres <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
+      <div className="relative mx-auto max-w-4xl text-center">
+        <h1 className="hero-title font-serif text-[36px] font-normal leading-[1.15] tracking-[-1.5px] text-ink md:text-[52px] md:tracking-[-2.5px]">
+          La visibilité attire.
+          <br />
+          <span className="text-brand">La fidélité</span> fait vivre un business.
+        </h1>
 
-          {/* Carte droite — présentation */}
-          <div className="flex flex-col rounded-3xl border border-line bg-cream-bg p-8 md:p-10">
-            <h2 className="font-serif text-[24px] leading-snug text-ink md:text-[26px]">
-              Derrière Flow Success Agency
-            </h2>
-            <p className="mt-4 flex-1 text-pretty text-[15px] leading-relaxed text-ink-muted">
-              Je suis Marion. Je vous accompagne dans votre communication et votre relation client
-              avec une approche concrète, adaptée à votre activité, à vos besoins et à vos clients.
-            </p>
-            <Link
-              href="/a-propos"
-              className="mt-6 inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
-            >
-              En savoir plus <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+        <p className="hero-subtitle mx-auto mt-6 max-w-2xl text-pretty text-[16px] leading-relaxed text-ink-muted md:text-[18px]">
+          Vous tenez un commerce de proximité ou vous êtes professionnel de
+          l&apos;immobilier&nbsp;? Je vous aide à être visible, à faire revenir vos clients
+          et à en faire vos meilleurs ambassadeurs.
+        </p>
 
+        <div className="hero-ctas mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <Link
+            href="/offres"
+            className="btn-hover inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-[15px] font-medium text-cream shadow-lg shadow-brand/20"
+          >
+            Voir les offres <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/rendez-vous"
+            className="btn-hover inline-flex items-center gap-2 rounded-full border border-ink/15 px-8 py-3.5 text-[15px] font-medium text-ink"
+          >
+            <Calendar className="h-4 w-4" /> Prendre rendez-vous
+          </Link>
         </div>
       </div>
     </section>
