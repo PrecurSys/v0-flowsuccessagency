@@ -55,7 +55,7 @@ export function HowItWorks() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10">
                       <Icon className="h-4 w-4 text-brand" strokeWidth={1.8} />
                     </div>
-                    <span className="font-serif text-2xl text-brand/20">{step.number}</span>
+                    <span className="font-serif text-2xl text-brand/40" aria-hidden="true">{step.number}</span>
                   </div>
                   <h3 className="mb-1.5 text-[14px] font-medium text-ink">{step.title}</h3>
                   <p className="text-[12px] leading-relaxed text-ink-muted">{step.text}</p>

@@ -12,7 +12,7 @@ export function CtaSection() {
           <h2 className="text-balance font-serif text-[26px] tracking-[-1px] text-cream md:text-[32px]">
             Vous voulez faire le point&nbsp;?
           </h2>
-          <p className="mt-4 text-pretty text-[15px] leading-relaxed text-cream/80">
+          <p className="mt-4 text-pretty text-[15px] leading-relaxed text-cream/90">
             Réservez un créneau pour parler de votre activité, de votre visibilité et des actions
             qui pourraient vous aider à avancer plus clairement.
           </p>

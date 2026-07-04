@@ -29,7 +29,7 @@ export function Testimonials() {
             <p className="text-pretty text-[15px] leading-relaxed text-ink-muted">
               Les premiers retours clients arriveront bientôt ici.
             </p>
-            <p className="mt-4 text-[12px] text-ink-muted/60">
+            <p className="mt-4 text-[12px] text-ink-muted">
               Vous êtes client(e)&nbsp;? Partagez votre expérience.
             </p>
           </div>
