@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ScrollReveal } from '@/components/scroll-reveal'
@@ -41,9 +38,6 @@ const steps = [
 ]
 
 export function HowItWorks() {
-  const [active, setActive] = useState(0)
-  const step = steps[active]
-
   return (
     <section className="bg-background px-6 py-16 md:px-12 md:py-20">
       <div className="mx-auto max-w-5xl">
@@ -57,74 +51,69 @@ export function HowItWorks() {
           </h2>
         </ScrollReveal>
 
-        {/* Card Anthéa-style */}
-        <ScrollReveal>
-          <div className="overflow-hidden rounded-[18px] bg-brand">
-            <div className="flex flex-col md:flex-row md:h-[400px]">
+        {/* Sticky stacked cards */}
+        <div className="flex flex-col relative w-full pb-[60vh]">
+          {steps.map((step, index) => {
+            const topOffset = 120 + index * 40
 
-              {/* Left — Image */}
-              <div className="relative h-[240px] w-full shrink-0 overflow-hidden md:h-full md:w-[42%]">
-                {steps.map((s, i) => (
-                  <img
-                    key={s.number}
-                    src={s.image}
-                    alt={s.title}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                      i === active ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                ))}
+            return (
+              <div
+                key={step.number}
+                className="sticky w-full overflow-hidden rounded-[18px] bg-brand shadow-2xl"
+                style={{
+                  top: `${topOffset}px`,
+                  zIndex: index + 10,
+                  marginTop: index === 0 ? '0' : '24px',
+                }}
+              >
+                <div className="flex flex-col md:flex-row md:h-[400px]">
+
+                  {/* Left — Image */}
+                  <div className="relative h-[240px] w-full shrink-0 overflow-hidden md:h-full md:w-[42%]">
+                    <img
+                      src={step.image}
+                      alt={step.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  {/* Right — Content */}
+                  <div className="flex flex-1 flex-col justify-between gap-6 p-6 md:p-10">
+
+                    {/* Step label */}
+                    <div className="inline-flex self-start rounded-[5px] bg-cream/15 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-cream/90">
+                      {step.label}
+                    </div>
+
+                    {/* Title + description */}
+                    <div className="flex-1">
+                      <h3 className="mb-4 font-serif text-[28px] font-light leading-tight text-cream md:text-[36px]">
+                        {step.title}
+                      </h3>
+                      <p className="max-w-md text-[15px] leading-relaxed text-cream/85">
+                        {step.text}
+                      </p>
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {step.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-cream/90 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-brand-deep"
+                          aria-hidden="true"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                  </div>
+                </div>
               </div>
-
-              {/* Right — Content */}
-              <div className="flex flex-1 flex-col justify-between gap-6 p-6 md:p-10">
-
-                {/* Step pills */}
-                <div className="flex flex-wrap gap-2">
-                  {steps.map((s, i) => (
-                    <button
-                      key={s.number}
-                      onClick={() => setActive(i)}
-                      className={`cursor-pointer rounded-[5px] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
-                        i === active
-                          ? 'bg-cream text-brand-deep'
-                          : 'bg-white/15 text-cream/60 hover:bg-white/25 hover:text-cream/80'
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Title + description */}
-                <div className="flex-1">
-                  <h3
-                    key={step.number}
-                    className="mb-4 font-serif text-[28px] font-light leading-tight text-cream md:text-[36px]"
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="max-w-md text-[15px] leading-relaxed text-cream/85">
-                    {step.text}
-                  </p>
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {step.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-cream/90 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-brand-deep" aria-hidden="true"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
+            )
+          })}
+        </div>
 
         <ScrollReveal className="mt-10 flex justify-center" delay={200}>
           <Link
