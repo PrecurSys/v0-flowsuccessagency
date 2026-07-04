@@ -8,30 +8,30 @@ export function ProblemSolutionBlock({ data }: { data: ProblemSolution }) {
       icon: AlertTriangle,
       label: 'Le problème',
       text: data.problem,
-      color: 'text-red-600',
-      bg: 'bg-red-50',
-      border: 'border-red-200',
+      iconColor: 'text-brand-deep',
+      bg: 'bg-brand/[0.04]',
+      border: 'border-brand/15',
     },
     {
       icon: TrendingDown,
       label: 'La conséquence',
       text: data.consequence,
-      color: 'text-amber-600',
-      bg: 'bg-amber-50',
-      border: 'border-amber-200',
+      iconColor: 'text-brand-dark',
+      bg: 'bg-brand/[0.07]',
+      border: 'border-brand/20',
     },
     {
       icon: CheckCircle,
       label: 'La solution',
       text: data.solution,
-      color: 'text-teal',
-      bg: 'bg-teal/5',
-      border: 'border-teal/20',
+      iconColor: 'text-brand',
+      bg: 'bg-brand/[0.10]',
+      border: 'border-brand/30',
     },
   ]
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-12 md:px-12">
+    <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       <div className="grid gap-4 md:grid-cols-3">
         {steps.map((step, i) => {
           const Icon = step.icon
@@ -39,8 +39,8 @@ export function ProblemSolutionBlock({ data }: { data: ProblemSolution }) {
             <ScrollReveal key={step.label} delay={i * 120}>
               <div className={`relative rounded-2xl border ${step.border} ${step.bg} p-6`}>
                 <div className="mb-3 flex items-center gap-2">
-                  <Icon className={`h-5 w-5 ${step.color}`} strokeWidth={1.8} />
-                  <p className={`text-[12px] font-semibold uppercase tracking-[0.1em] ${step.color}`}>
+                  <Icon className={`h-5 w-5 ${step.iconColor}`} strokeWidth={1.8} />
+                  <p className={`text-[12px] font-semibold uppercase tracking-[0.1em] ${step.iconColor}`}>
                     {step.label}
                   </p>
                 </div>

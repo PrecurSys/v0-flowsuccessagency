@@ -18,7 +18,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
 
 export function TargetProfiles({ profiles }: { profiles: TargetProfile[] }) {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-12 md:px-12">
+    <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       <ScrollReveal>
         <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">
           Pour qui ?
@@ -32,7 +32,7 @@ export function TargetProfiles({ profiles }: { profiles: TargetProfile[] }) {
           const Icon = iconMap[profile.icon] ?? Coffee
           return (
             <ScrollReveal key={profile.title} delay={i * 80}>
-              <div className="flex items-start gap-4 rounded-2xl border border-line bg-cream-bg p-6 transition-colors hover:border-brand/30">
+              <div className="flex items-start gap-4 rounded-2xl border border-line bg-cream-bg p-6">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10">
                   <Icon className="h-5 w-5 text-brand" strokeWidth={1.7} />
                 </div>

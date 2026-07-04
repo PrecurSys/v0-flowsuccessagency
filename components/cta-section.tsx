@@ -27,7 +27,7 @@ export function CtaSection() {
               href="/offres"
               className="btn-hover inline-flex items-center gap-2 rounded-full border border-cream/30 px-8 py-3.5 text-[15px] font-medium text-cream"
             >
-              <MessageCircle className="h-4 w-4" /> Découvrir les offres
+              <MessageCircle className="h-4 w-4" /> Voir les accompagnements
             </Link>
           </div>
         </div>

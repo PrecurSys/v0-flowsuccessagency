@@ -18,7 +18,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
 
 export function DeliverablesSection({ deliverables }: { deliverables: Deliverable[] }) {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-12 md:px-12">
+    <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       <ScrollReveal>
         <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">
           Ce que vous recevez
@@ -32,7 +32,7 @@ export function DeliverablesSection({ deliverables }: { deliverables: Deliverabl
           const Icon = iconMap[d.icon] ?? Palette
           return (
             <ScrollReveal key={d.label} delay={i * 60}>
-              <div className="card-hover rounded-2xl border border-line bg-background p-6">
+              <div className="rounded-2xl border border-line bg-background p-6">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10">
                   <Icon className="h-5 w-5 text-brand" strokeWidth={1.7} />
                 </div>

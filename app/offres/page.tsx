@@ -17,7 +17,7 @@ export default function OffresPage() {
     <main className="min-h-screen bg-background">
       <SiteNav />
 
-      <section className="mx-auto max-w-5xl px-6 pb-8 pt-10 md:px-12 md:pt-14">
+      <section className="mx-auto max-w-5xl px-6 pb-10 pt-16 md:px-12 md:pt-20">
         <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">
           Les offres
         </p>
@@ -32,7 +32,7 @@ export default function OffresPage() {
 
       <OffersTabs />
 
-      <section className="mx-auto max-w-5xl px-6 pb-20 pt-4 md:px-12">
+      <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
         <Link
           href="/offres/modules"
           className="group flex items-start gap-5 rounded-3xl border border-line bg-cream-bg p-8 transition-colors hover:border-brand/30"

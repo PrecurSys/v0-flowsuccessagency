@@ -19,7 +19,7 @@ export function OffersSection({ fixedSector }: { fixedSector?: SectorKey }) {
   const d = data[sector]
 
   return (
-    <section id="offres" className="mx-auto max-w-5xl px-6 pb-10 pt-4 md:px-12 md:pb-14">
+    <section id="offres" className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       {!fixedSector && (
         <div className="mb-10 flex flex-wrap gap-2">
           {sectors.map((s) => (

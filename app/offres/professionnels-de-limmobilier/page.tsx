@@ -25,7 +25,7 @@ export default function ImmobilierPage() {
     <main className="min-h-screen bg-background">
       <SiteNav />
 
-      <section className="mx-auto max-w-5xl px-6 pb-2 pt-10 md:px-12 md:pt-14">
+      <section className="mx-auto max-w-5xl px-6 pb-10 pt-16 md:px-12 md:pt-20">
         <Link
           href="/offres"
           className="mb-6 inline-flex items-center gap-1.5 text-[13px] text-ink-muted transition-colors hover:text-ink"

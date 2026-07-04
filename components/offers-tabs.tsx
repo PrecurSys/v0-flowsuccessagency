@@ -46,7 +46,7 @@ export function OffersTabs() {
       <div className="grid gap-5 md:grid-cols-2">
         {/* CM card */}
         <Link
-          href={meta.href}
+          href={`${meta.href}#offres`}
           className={`group flex flex-col rounded-3xl p-8 transition-opacity hover:opacity-90 ${meta.color}`}
         >
           <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
@@ -69,7 +69,7 @@ export function OffersTabs() {
 
         {/* RC card */}
         <Link
-          href={meta.href}
+          href={`${meta.href}#offres`}
           className="group flex flex-col rounded-3xl border border-line bg-cream-bg p-8 transition-opacity hover:opacity-90"
         >
           <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-brand/10">
