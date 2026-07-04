@@ -32,6 +32,30 @@ export type Module = {
   kind: 'digital' | 'print' | 'service'
 }
 
+export type TargetProfile = {
+  icon: string
+  title: string
+  description: string
+}
+
+export type ProblemSolution = {
+  problem: string
+  consequence: string
+  solution: string
+}
+
+export type Deliverable = {
+  icon: string
+  label: string
+  description: string
+}
+
+export type PricingSummary = {
+  engagement: string
+  delay: string
+  priceRange: string
+}
+
 export type SectorData = {
   cmIntro: string
   rcIntro: string
@@ -39,6 +63,10 @@ export type SectorData = {
   rc: Pack[]
   combos: Combo[]
   modules: Module[]
+  targetProfiles: TargetProfile[]
+  problemSolution: ProblemSolution
+  deliverables: Deliverable[]
+  pricingSummary: PricingSummary
 }
 
 export type SectorKey = 'local' | 'realestate'
@@ -54,6 +82,30 @@ export const pricingNote =
 
 export const data: Record<SectorKey, SectorData> = {
   local: {
+    targetProfiles: [
+      { icon: 'coffee', title: 'Coffee shops & restaurants', description: 'Vous voulez que votre terrasse ne désemplisse pas et que vos clients parlent de vous.' },
+      { icon: 'scissors', title: 'Salons & instituts', description: 'Vous cherchez à remplir votre agenda et fidéliser une clientèle locale.' },
+      { icon: 'shopping-bag', title: 'Boutiques & commerces', description: 'Vous voulez attirer du passage et transformer les curieux en habitués.' },
+      { icon: 'cake', title: 'Artisans & métiers de bouche', description: 'Vous misez sur la qualité et le bouche-à-oreille pour grandir.' },
+    ],
+    problemSolution: {
+      problem: 'Vous postez quand vous avez le temps, sans stratégie. Vos clients viennent une fois mais ne reviennent pas forcément.',
+      consequence: 'Votre visibilité stagne, vos concurrents prennent la place, et chaque nouveau client vous coûte cher à acquérir.',
+      solution: 'Un community management régulier qui attire + une relation client structurée qui fidélise = un business qui tourne sans vous épuiser.',
+    },
+    deliverables: [
+      { icon: 'palette', label: 'Identité visuelle', description: 'Charte graphique, templates, ligne éditoriale adaptée à votre activité.' },
+      { icon: 'calendar', label: 'Planning éditorial', description: 'Calendrier de publications et stories planifié chaque mois.' },
+      { icon: 'camera', label: 'Contenus visuels', description: 'Photos, vidéos et reels tournés sur place dans votre commerce.' },
+      { icon: 'message-circle', label: 'Gestion communauté', description: 'Réponses aux commentaires, messages et avis Google.' },
+      { icon: 'bar-chart', label: 'Reporting mensuel', description: 'Bilan chiffré avec recommandations pour le mois suivant.' },
+      { icon: 'heart', label: 'Suivi relation client', description: 'Parcours client, points de contact, fidélisation automatisée.' },
+    ],
+    pricingSummary: {
+      engagement: '3 mois minimum',
+      delay: 'Démarrage sous 10 jours',
+      priceRange: 'De 290€ à 850€/mois',
+    },
     cmIntro:
       "Des réseaux sociaux qui travaillent pour vous, même quand vous êtes en plein service. Contenu, image, communauté — on s'occupe de tout.",
     rcIntro:
@@ -217,6 +269,30 @@ export const data: Record<SectorKey, SectorData> = {
     ],
   },
   realestate: {
+    targetProfiles: [
+      { icon: 'home', title: 'Mandataires immobiliers', description: 'Vous travaillez seul et votre image en ligne doit inspirer confiance immédiatement.' },
+      { icon: 'building', title: 'Agents indépendants', description: 'Vous voulez vous démarquer de votre réseau et attirer vos propres mandats.' },
+      { icon: 'users', title: 'Conseillers en transaction', description: 'Vous cherchez à transformer chaque vente en source de recommandations.' },
+      { icon: 'key', title: 'Gestionnaires locatifs', description: 'Vous voulez fidéliser vos propriétaires et attirer de nouveaux biens.' },
+    ],
+    problemSolution: {
+      problem: 'Votre présence en ligne se limite à des annonces. Vos anciens clients vous oublient après la transaction.',
+      consequence: 'Vous repartez de zéro à chaque mandat. Pas de recommandation, pas de récurrence, chaque lead coûte cher.',
+      solution: 'Une image professionnelle qui attire + un suivi post-vente qui génère des recommandations = des mandats qui viennent à vous.',
+    },
+    deliverables: [
+      { icon: 'palette', label: 'Identité visuelle', description: 'Branding personnel, templates réseaux sociaux, ligne éditoriale immobilier.' },
+      { icon: 'camera', label: 'Contenus immobiliers', description: 'Reels de biens, stories quartier, vidéos conseils — tournés avec vous.' },
+      { icon: 'star', label: 'Gestion e-réputation', description: 'Avis Google, témoignages clients, réponses aux commentaires.' },
+      { icon: 'mail', label: 'Séquences post-vente', description: 'Emails de suivi après chaque transaction pour maintenir le lien.' },
+      { icon: 'bar-chart', label: 'Reporting mensuel', description: 'Bilan chiffré : reach, engagement, leads générés, avis collectés.' },
+      { icon: 'heart', label: 'Programme de fidélisation', description: 'Relances, anniversaires de vente, actualités marché personnalisées.' },
+    ],
+    pricingSummary: {
+      engagement: '3 mois minimum',
+      delay: 'Démarrage sous 10 jours',
+      priceRange: 'De 390€ à 950€/mois',
+    },
     cmIntro:
       "Votre image en ligne, construite et gérée pour vous. Des contenus qui montrent votre expertise et attirent acquéreurs et vendeurs.",
     rcIntro:

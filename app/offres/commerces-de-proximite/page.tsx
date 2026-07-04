@@ -5,6 +5,11 @@ import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { OffersSection } from "@/components/offers-section"
 import { CtaSection } from "@/components/cta-section"
+import { TargetProfiles } from "@/components/target-profiles"
+import { ProblemSolutionBlock } from "@/components/problem-solution"
+import { DeliverablesSection } from "@/components/deliverables"
+import { PricingSummaryBlock } from "@/components/pricing-summary"
+import { data } from "@/lib/offers-data"
 
 export const metadata: Metadata = {
   title: "Offres Commerces de proximité — Flow Success Agency",
@@ -39,7 +44,15 @@ export default function CommercesPage() {
         </p>
       </section>
 
+      <TargetProfiles profiles={data.local.targetProfiles} />
+
+      <ProblemSolutionBlock data={data.local.problemSolution} />
+
       <OffersSection fixedSector="local" />
+
+      <DeliverablesSection deliverables={data.local.deliverables} />
+
+      <PricingSummaryBlock data={data.local.pricingSummary} />
 
       <CtaSection />
 

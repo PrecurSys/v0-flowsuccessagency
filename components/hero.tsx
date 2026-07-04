@@ -11,6 +11,21 @@ export function Hero() {
     const el = sectionRef.current
     if (!el) return
     requestAnimationFrame(() => el.classList.add('is-visible'))
+
+    // Parallax on decorative blobs
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const blobs = el.querySelectorAll<HTMLElement>('.hero-blob')
+    const onScroll = () => {
+      const y = window.scrollY * 0.15
+      blobs.forEach((blob, i) => {
+        const direction = i === 0 ? -1 : 1
+        blob.style.transform = `translateY(${y * direction}px)`
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
@@ -19,8 +34,8 @@ export function Hero() {
       className="hero-section relative overflow-hidden bg-cream px-6 py-20 md:px-12 md:py-28"
     >
       {/* Decorative background shape */}
-      <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-brand/[0.04] blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-brand/[0.03] blur-2xl" />
+      <div className="hero-blob pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-brand/[0.04] blur-3xl will-change-transform" />
+      <div className="hero-blob pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-brand/[0.03] blur-2xl will-change-transform" />
 
       <div className="relative mx-auto max-w-4xl text-center">
         <h1 className="hero-title font-serif text-[36px] font-normal leading-[1.15] tracking-[-1.5px] text-ink md:text-[52px] md:tracking-[-2.5px]">

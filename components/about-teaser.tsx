@@ -3,13 +3,34 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ScrollReveal } from '@/components/scroll-reveal'
+import { useEffect, useRef } from 'react'
 
 export function AboutTeaser() {
+  const imgRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const el = imgRef.current
+    if (!el) return
+
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect()
+      const center = rect.top + rect.height / 2
+      const viewCenter = window.innerHeight / 2
+      const offset = (center - viewCenter) * 0.06
+      el.style.transform = `translateY(${offset}px)`
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <section className="mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20">
       <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr]">
         <ScrollReveal>
-          <div className="overflow-hidden rounded-3xl border border-line">
+          <div ref={imgRef} className="overflow-hidden rounded-3xl border border-line will-change-transform">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/marion-portrait.jpg"
