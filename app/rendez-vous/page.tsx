@@ -4,9 +4,10 @@ import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
-  title: 'Prendre rendez-vous',
+  title: 'Prendre rendez-vous — Flow Success Agency',
   description:
     "Réservez un premier échange offert pour faire le point sur votre activité et voir si un accompagnement Flow Success Agency peut vraiment vous aider.",
+  alternates: { canonical: 'https://flow-success-agency.fr/rendez-vous' },
 }
 
 const highlights = [

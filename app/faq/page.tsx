@@ -1,14 +1,15 @@
-'use client'
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
+import type { Metadata } from 'next'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { CtaSection } from '@/components/cta-section'
+import { FaqAccordion } from '@/components/faq-accordion'
+
+export const metadata: Metadata = {
+  title: 'Questions fréquentes — Flow Success Agency',
+  description:
+    "Réponses aux questions fréquentes sur les offres, l'accompagnement, les résultats et le premier rendez-vous avec Flow Success Agency.",
+  alternates: { canonical: 'https://flow-success-agency.fr/faq' },
+}
 
 const categories = [
   {
@@ -33,10 +34,10 @@ const categories = [
     ],
   },
   {
-    label: 'L\'accompagnement',
+    label: "L'accompagnement",
     questions: [
       {
-        q: 'Quelle est la durée d\'engagement minimum ?',
+        q: "Quelle est la durée d'engagement minimum ?",
         a: "Le premier engagement est de 3 mois. C'est le temps minimum pour installer une vraie régularité et commencer à voir des résultats. Ensuite, la collaboration continue au mois.",
       },
       {
@@ -74,7 +75,7 @@ const categories = [
         a: "Oui. Le premier échange est offert, sans engagement. C'est un moment pour comprendre votre situation et voir si un accompagnement peut vraiment vous aider.",
       },
       {
-        q: 'Est-ce que ce rendez-vous m\'engage à quoi que ce soit ?',
+        q: "Est-ce que ce rendez-vous m'engage à quoi que ce soit ?",
         a: "Non. Ce premier échange est une conversation, pas un engagement. Si on décide de travailler ensemble, on formalise ça dans un second temps avec un devis et un contrat.",
       },
       {
@@ -85,9 +86,29 @@ const categories = [
   },
 ]
 
+// All FAQ items flattened for schema.org
+const allQuestions = categories.flatMap((c) => c.questions)
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allQuestions.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+}
+
 export default function FaqPage() {
   return (
     <main className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <SiteNav />
 
       <section className="mx-auto max-w-5xl px-6 pb-8 pt-10 md:px-12 md:pt-14">
@@ -111,22 +132,7 @@ export default function FaqPage() {
                 <h2 className="shrink-0 font-serif text-lg text-ink">{cat.label}</h2>
                 <span className="h-px flex-1 bg-line" />
               </div>
-              <Accordion type="single" collapsible className="flex flex-col gap-2">
-                {cat.questions.map((item, i) => (
-                  <AccordionItem
-                    key={i}
-                    value={`${cat.label}-${i}`}
-                    className="rounded-2xl border border-line bg-cream-bg/60 px-6"
-                  >
-                    <AccordionTrigger className="py-5 text-left text-[15px] font-medium text-ink hover:no-underline">
-                      {item.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-[14px] leading-relaxed text-ink-muted">
-                      {item.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              <FaqAccordion questions={cat.questions} categoryLabel={cat.label} />
             </div>
           ))}
         </div>
