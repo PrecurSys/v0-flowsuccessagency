@@ -1,19 +1,25 @@
 import type { Metadata } from 'next'
-import { Clock, MapPin, Gift } from 'lucide-react'
+import { MapPin, Video } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
-import { BookingForm } from '@/components/booking-form'
 
 export const metadata: Metadata = {
-  title: 'Prendre rendez-vous — Marion',
+  title: 'Prendre rendez-vous',
   description:
-    "Réservez votre premier rendez-vous d'1 heure, offert et sans engagement, pour faire le point sur vos besoins en community management et relation client.",
+    "Réservez un premier échange offert pour faire le point sur votre activité et voir si un accompagnement Flow Success Agency peut vraiment vous aider.",
 }
 
 const highlights = [
-  { icon: Clock, title: '1 heure', text: 'Le temps d’échanger en profondeur sur votre activité et vos objectifs.' },
-  { icon: Gift, title: 'Offert', text: 'Le premier rendez-vous est gratuit et sans engagement.' },
-  { icon: MapPin, title: 'En présentiel', text: 'Chez vous ou autour d’un café, à Montpellier et alentours.' },
+  {
+    icon: MapPin,
+    title: 'En présentiel',
+    text: "Chez vous ou autour d'un café, dans le Sud de la France et en région lyonnaise.",
+  },
+  {
+    icon: Video,
+    title: 'En visio',
+    text: "Partout en France, selon votre préférence.",
+  },
 ]
 
 export default function RendezVousPage() {
@@ -21,17 +27,19 @@ export default function RendezVousPage() {
     <main className="min-h-screen bg-background">
       <SiteNav />
 
-      <section className="mx-auto max-w-5xl px-6 pb-16 pt-16 md:px-12 md:pt-24">
-        <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.15em] text-brand">Prendre rendez-vous</p>
+      <section className="mx-auto max-w-3xl px-6 pb-10 pt-10 md:px-12 md:pt-14">
+        <p className="mb-6 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">
+          Prendre rendez-vous
+        </p>
         <h1 className="max-w-2xl text-balance font-serif text-3xl leading-tight text-ink md:text-[38px]">
-          Faisons le point ensemble, autour d&apos;un café.
+          Réservez un premier échange offert.
         </h1>
         <p className="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-ink-muted">
-          Réservez votre premier rendez-vous d&apos;1 heure, offert et sans engagement. On parle de votre activité, de
-          vos objectifs, et je vous propose une stratégie adaptée.
+          Ce rendez-vous permet de comprendre votre activité, vos besoins et vos priorités, et de voir si un
+          accompagnement peut vraiment vous aider.
         </p>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {highlights.map((h) => {
             const Icon = h.icon
             return (
@@ -46,12 +54,18 @@ export default function RendezVousPage() {
           })}
         </div>
 
-        <div className="mt-12 rounded-3xl border border-line bg-cream-bg/40 p-7 md:p-10">
-          <h2 className="mb-1 font-serif text-2xl text-ink">Votre demande</h2>
-          <p className="mb-6 text-[14px] text-ink-muted">
-            Remplissez ce formulaire, je vous recontacte sous 48h pour fixer un créneau.
-          </p>
-          <BookingForm />
+        {/* Calendly embed — remplacer VOTRE_LIEN_CALENDLY par votre lien */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-line bg-cream-bg/40">
+          <div
+            className="calendly-inline-widget"
+            data-url="https://calendly.com/VOTRE_LIEN_CALENDLY"
+            style={{ minWidth: '320px', height: '700px' }}
+          />
+          <script
+            type="text/javascript"
+            src="https://assets.calendly.com/assets/external/widget.js"
+            async
+          />
         </div>
       </section>
 

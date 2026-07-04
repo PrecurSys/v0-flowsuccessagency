@@ -1,8 +1,7 @@
 import { SiteNav } from '@/components/site-nav'
 import { Hero } from '@/components/hero'
 import { MethodCycle } from '@/components/method-cycle'
-import { OffersSection } from '@/components/offers-section'
-import { MockupRequest } from '@/components/mockup-request'
+import { HowItWorks } from '@/components/how-it-works'
 import { CtaSection } from '@/components/cta-section'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -11,11 +10,8 @@ export function HomeContent() {
     <>
       <SiteNav />
       <Hero />
-      <div className="h-px bg-line" />
       <MethodCycle />
-      <div className="h-px bg-line" />
-      <OffersSection />
-      <MockupRequest />
+      <HowItWorks />
       <CtaSection />
       <SiteFooter />
     </>

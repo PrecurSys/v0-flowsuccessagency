@@ -57,7 +57,7 @@ export function BookingForm() {
             Choisir…
           </option>
           <option value="Commerce de proximité">Commerce de proximité</option>
-          <option value="Mandataire immobilier">Mandataire immobilier</option>
+          <option value="Professionnel de l'immobilier">Professionnel de l'immobilier</option>
           <option value="Agence">Agence</option>
           <option value="Autre">Autre</option>
         </select>

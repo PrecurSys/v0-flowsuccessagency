@@ -1,119 +1,66 @@
 "use client"
 
-import { useActionState } from "react"
-import { submitLead, type LeadState } from "@/app/actions/lead"
-import { Check, Sparkles } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Clock, Gift, Sparkles } from "lucide-react"
 
-const initial: LeadState = { ok: false }
-
-const inputClass =
-  "w-full rounded-xl border border-line bg-cream-bg px-4 py-2.5 text-[14px] text-ink outline-none focus:border-brand"
+const perks = [
+  "Un audit honnête de votre présence actuelle",
+  "Une stratégie sur mesure pour votre secteur",
+  "Des pistes concrètes, sans jargon",
+]
 
 export function MockupRequest() {
-  const [state, action, pending] = useActionState(submitLead, initial)
-
   return (
-    <section id="maquette" className="bg-brand-deep px-6 py-20 text-cream md:px-12">
+    <section id="contact-cta" className="bg-brand-deep px-6 py-12 text-cream md:px-12">
       <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
         <div>
-          <p className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-lavender-soft">
+          <p className="mb-3 flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-cream/60">
             <Sparkles className="h-3.5 w-3.5" />
-            Offert, sans engagement
+            Sans engagement
           </p>
           <h2 className="text-pretty font-serif text-3xl leading-tight md:text-4xl">
-            Pas encore convaincue&nbsp;? Recevez une maquette adaptée à votre secteur
+            1 heure pour faire le point — offerte.
           </h2>
           <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-cream/80">
-            Plutôt que de vous demander de me faire confiance sur parole, je préfère vous montrer.
-            Dites-moi quelques mots sur votre activité&nbsp;: je vous prépare une maquette
-            personnalisée qui illustre l&apos;ensemble de mes offres&nbsp;— posts, stories et
-            ligne éditoriale&nbsp;— déclinées pour votre secteur.
+            Pas de discours commercial, pas de format rigide. On parle de vous, de votre activité,
+            et je vous donne des pistes concrètes. Que vous signiez ou non.
           </p>
           <ul className="mt-6 flex flex-col gap-2.5">
-            {[
-              "Des exemples concrets sur toutes les offres, pas juste un visuel",
-              "Pensée pour votre secteur et votre univers",
-              "Aucune obligation : vous voyez avant de décider",
-            ].map((item) => (
+            {perks.map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-[14px] text-cream/90">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-lavender-soft" strokeWidth={2.5} />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 {item}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-cream p-7 text-ink">
-          {state.ok ? (
-            <div className="flex flex-col items-center gap-3 py-8 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-cream">
-                <Check className="h-6 w-6" strokeWidth={2.5} />
-              </div>
-              <p className="font-serif text-xl">Demande reçue, merci&nbsp;!</p>
-              <p className="max-w-xs text-pretty text-[14px] leading-relaxed text-ink-muted">
-                Je prépare votre maquette et je reviens vers vous très vite par email. Pensez à
-                vérifier vos spams.
-              </p>
-            </div>
-          ) : (
-            <form action={action} className="flex flex-col gap-3">
-              <p className="font-serif text-lg">Demander ma maquette gratuite</p>
-              <input
-                type="text"
-                name="fax_number"
-                tabIndex={-1}
-                autoComplete="new-password"
-                className="hidden"
-                aria-hidden="true"
-              />
-              <input type="hidden" name="source" value="maquette" />
-              <input type="text" name="name" placeholder="Votre prénom" className={inputClass} />
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="Votre email"
-                className={inputClass}
-              />
-              <input
-                type="text"
-                name="businessName"
-                placeholder="Nom de votre activité / compte Instagram"
-                className={inputClass}
-              />
-              <select name="sector" className={inputClass} defaultValue="">
-                <option value="" disabled>
-                  Votre secteur…
-                </option>
-                <option>Commerce de proximité</option>
-                <option>Mandataire immobilier</option>
-                <option>Agence</option>
-                <option>Autre</option>
-              </select>
-              <textarea
-                name="details"
-                rows={3}
-                placeholder="En quelques mots, votre activité et ce que vous aimeriez mettre en avant"
-                className={`${inputClass} resize-none`}
-              />
-              {state.error && <p className="text-[13px] text-red-600">{state.error}</p>}
-              <button
-                type="submit"
-                disabled={pending}
-                className="mt-1 rounded-full bg-brand px-6 py-3 text-[14px] font-medium text-cream transition-opacity hover:opacity-90 disabled:opacity-60"
-              >
-                {pending ? "Envoi…" : "Recevoir ma maquette"}
-              </button>
-              <p className="text-center text-[11px] leading-relaxed text-ink-muted">
-                Vos informations servent uniquement à préparer votre maquette et à vous recontacter.
-                Voir la{" "}
-                <a href="/confidentialite" className="underline">
-                  politique de confidentialité
-                </a>
-                .
-              </p>
-            </form>
-          )}
+        <div className="rounded-3xl bg-cream p-8 text-ink">
+          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-brand/10">
+            <Clock className="h-6 w-6 text-brand" strokeWidth={1.6} />
+          </div>
+          <p className="font-serif text-2xl leading-snug text-ink">
+            Prendre rendez-vous
+            <br />
+            <span className="text-brand">— 1h offerte</span>
+          </p>
+          <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
+            On se retrouve chez vous ou en visio, selon votre préférence. Je reviens vers vous sous
+            48 h pour confirmer le créneau.
+          </p>
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-cream-bg px-4 py-3">
+            <Gift className="h-4 w-4 shrink-0 text-brand" />
+            <span className="text-[13px] text-ink-muted">
+              Premier rendez-vous <strong className="text-ink">100% gratuit</strong>, sans
+              engagement
+            </span>
+          </div>
+          <Link
+            href="/rendez-vous"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-medium text-cream transition-opacity hover:opacity-90"
+          >
+            Réserver mon créneau <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

@@ -5,11 +5,11 @@
 
 :root {
   /* Brand palette — Terracotta : espresso · terracotta · porcelaine */
-  --brand: #c4522c; /* terracotta (couleur d'accent : marque, boutons, CTA) */
+  --brand: #b04525; /* terracotta (couleur d'accent : marque, boutons, CTA) — contraste WCAG AA */
   --brand-dark: #a23e1f; /* terracotta profond */
   --brand-deep: #2c1810; /* espresso (sections sombres) */
-  --gold: #c4522c; /* accent = terracotta */
-  --lavender: #c4522c;
+  --gold: #b04525; /* accent = terracotta */
+  --lavender: #b04525;
   --lavender-soft: #e8a98c; /* terracotta clair */
   --oak: #e8ddd0; /* porcelaine plus chaud */
   --cream: #faf6f0; /* porcelaine clair */

@@ -18,10 +18,44 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Community Management & Relation Client — Montpellier',
+  metadataBase: new URL('https://flow-success-agency.fr'),
+  title: {
+    default: 'Flow Success Agency — Community Management & Relation Client · Montpellier & Lyon',
+    template: '%s — Flow Success Agency',
+  },
   description:
-    "Accompagnement community management et relation client pour les professionnels indépendants qui veulent grandir. Coffee shops, salons de beauté, boutiques de mode et mandataires immobiliers.",
-  generator: 'v0.app',
+    'Marion Junique accompagne les commerces de proximité et les professionnels de l\'immobilier à Montpellier et Lyon en community management et relation client.',
+  keywords: [
+    'community management Montpellier',
+    'community manager Montpellier',
+    'relation client Montpellier',
+    'community management Lyon',
+    'réseaux sociaux commerce Montpellier',
+    'Flow Success Agency',
+    'Marion Junique',
+    'community manager indépendant',
+    'gestion réseaux sociaux',
+  ],
+  authors: [{ name: 'Marion Junique', url: 'https://flow-success-agency.fr' }],
+  creator: 'Marion Junique',
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    url: 'https://flow-success-agency.fr',
+    siteName: 'Flow Success Agency',
+    title: 'Flow Success Agency — Community Management & Relation Client',
+    description:
+      'Marion Junique accompagne les commerces de proximité et les professionnels de l\'immobilier à Montpellier et Lyon.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Flow Success Agency — Community Management & Relation Client',
+    description:
+      'Marion Junique accompagne les commerces de proximité et les professionnels de l\'immobilier à Montpellier et Lyon.',
+  },
+  alternates: {
+    canonical: 'https://flow-success-agency.fr',
+  },
 }
 
 export default function RootLayout({

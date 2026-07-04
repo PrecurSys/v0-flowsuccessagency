@@ -17,8 +17,12 @@ export default function ConfidentialitePage() {
 
       <LegalSection heading="Responsable du traitement">
         <p>
-          Marion [Nom de famille], entrepreneure individuelle à Montpellier. Pour toute question
-          relative à vos données : [votre email].
+          Marion Junique, micro-entreprise, Montpellier. Pour toute question relative à vos
+          données :{" "}
+          <a href="mailto:marion@flowsuccessagency.fr" className="underline">
+            marion@flowsuccessagency.fr
+          </a>
+          .
         </p>
       </LegalSection>
 
@@ -27,17 +31,17 @@ export default function ConfidentialitePage() {
         <ul className="ml-4 list-disc">
           <li>
             Via le formulaire de prise de rendez-vous : nom, email, téléphone, ville, secteur
-            d’activité et message.
+            d&apos;activité et message.
           </li>
-          <li>Via le formulaire de téléchargement du guide : prénom et email.</li>
         </ul>
+        <p className="mt-3">Aucune autre collecte automatique de données personnelles n&apos;est effectuée.</p>
       </LegalSection>
 
       <LegalSection heading="Finalités et base légale">
         <p>
-          Ces données servent à répondre à votre demande de rendez-vous, à vous envoyer le guide
-          demandé et, le cas échéant, à vous adresser des conseils ou informations. La base légale
-          est votre consentement et l’exécution de mesures précontractuelles à votre demande.
+          Ces données servent à répondre à votre demande de rendez-vous et à vous proposer une
+          stratégie adaptée à votre activité. La base légale est votre consentement et
+          l&apos;exécution de mesures précontractuelles à votre demande.
         </p>
       </LegalSection>
 
@@ -50,25 +54,32 @@ export default function ConfidentialitePage() {
 
       <LegalSection heading="Destinataires et sous-traitants">
         <p>
-          Vos données sont destinées uniquement à Marion. Elles sont hébergées via Neon (base de
-          données) et les notifications email transitent par Resend. Aucune donnée n’est vendue ni
-          cédée à des tiers à des fins commerciales.
+          Vos données sont destinées uniquement à Marion Junique. Elles sont hébergées via Neon
+          (base de données, États-Unis) et les notifications email transitent par Resend
+          (États-Unis). Ces prestataires sont soumis aux clauses contractuelles types de la
+          Commission européenne. Aucune donnée n&apos;est vendue ni cédée à des tiers à des fins
+          commerciales.
         </p>
       </LegalSection>
 
       <LegalSection heading="Vos droits">
         <p>
-          Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation,
-          d’opposition et de portabilité de vos données. Pour les exercer, écrivez à [votre email].
-          Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).
+          Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de
+          limitation, d&apos;opposition et de portabilité de vos données. Pour les exercer, écrivez
+          à{" "}
+          <a href="mailto:marion@flowsuccessagency.fr" className="underline">
+            marion@flowsuccessagency.fr
+          </a>
+          . Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).
         </p>
       </LegalSection>
 
       <LegalSection heading="Cookies">
         <p>
-          Ce site utilise uniquement des cookies de mesure d’audience anonymisée. Aucun cookie
-          publicitaire n’est déposé. Vous pouvez accepter ou refuser via le bandeau prévu à cet
-          effet.
+          Ce site n&apos;utilise pas de cookies publicitaires ni de traceurs à des fins
+          d&apos;audience. Seuls des cookies strictement nécessaires au fonctionnement technique du
+          site peuvent être déposés (session, sécurité). Aucun bandeau de consentement
+          n&apos;est requis pour ces cookies.
         </p>
       </LegalSection>
     </LegalPage>

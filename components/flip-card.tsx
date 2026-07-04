@@ -1,97 +1,114 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Star, Lightbulb, ArrowRight, RotateCcw } from 'lucide-react'
+import { Check, RotateCcw, Star } from 'lucide-react'
 import type { Pack } from '@/lib/offers-data'
 
-export function FlipCard({ pack, kind }: { pack: Pack; kind: 'cm' | 'rc' }) {
+export function FlipCard({ pack }: { pack: Pack; kind: 'cm' | 'rc' }) {
   const [flipped, setFlipped] = useState(false)
-  const height = kind === 'cm' ? 'h-[420px]' : 'h-[350px]'
+  const isFeatured = pack.recommended
 
   return (
-    <div
-      className={`flip-perspective cursor-pointer ${height}`}
-      onClick={() => setFlipped((f) => !f)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          setFlipped((f) => !f)
-        }
-      }}
-      aria-label={`${pack.name} — voir le détail`}
-    >
-      <div className={`flip-inner ${flipped ? 'is-flipped' : ''}`}>
+    <div className="h-[340px] [perspective:1000px]">
+      <div
+        className="relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d]"
+        style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+      >
         {/* FRONT */}
-        <div className="flip-face flex flex-col justify-between overflow-hidden rounded-3xl bg-brand p-7 shadow-sm">
-          <div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-cream/50">{pack.tag}</p>
-            <div className="mt-1 flex items-center gap-2">
-              <span className="text-lg font-medium text-cream">{pack.name}</span>
-              {pack.recommended && (
-                <span className="flex items-center gap-1 rounded-full bg-cream px-2.5 py-0.5 text-[10px] font-semibold text-brand">
-                  <Star className="h-2.5 w-2.5 fill-brand" /> Recommandé
-                </span>
-              )}
-            </div>
+        <div
+          className={`absolute inset-0 flex cursor-pointer flex-col rounded-3xl p-6 [backface-visibility:hidden] ${
+            isFeatured ? 'bg-brand text-cream' : 'border border-line bg-background text-ink'
+          }`}
+          role="button"
+          tabIndex={0}
+          onClick={() => setFlipped(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              setFlipped(true)
+            }
+          }}
+          aria-label={`Voir le détail du pack ${pack.name}`}
+        >
+          <div className="mb-3 flex items-start justify-between gap-2">
+            <p className={`text-[10px] font-medium uppercase tracking-[0.12em] ${isFeatured ? 'text-cream/50' : 'text-ink-muted'}`}>
+              {pack.tag}
+            </p>
+            {isFeatured && (
+              <span className="flex shrink-0 items-center gap-1 rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold text-brand">
+                <Star className="h-2.5 w-2.5 fill-brand" /> Recommandé
+              </span>
+            )}
           </div>
 
-          <p className="mt-auto pt-6 font-serif text-xl leading-snug text-cream">{pack.hook}</p>
-
-          <div className="flex items-end justify-between pt-5">
-            <div className="text-3xl font-medium leading-none text-cream">
-              {pack.price} <span className="text-[13px] font-normal text-gold">/ mois</span>
-            </div>
-            <span className="flex items-center gap-1 text-[11px] text-cream/40">
-              Voir le détail <ArrowRight className="h-3 w-3" />
+          <p className={`text-xl font-medium ${isFeatured ? 'text-cream' : 'text-ink'}`}>
+            {pack.name}
+          </p>
+          <p className={`mt-1 text-3xl font-medium leading-none ${isFeatured ? 'text-cream' : 'text-brand'}`}>
+            {pack.price}
+            <span className={`ml-1 text-[13px] font-normal ${isFeatured ? 'text-cream/60' : 'text-ink-muted'}`}>
+              / mois
             </span>
+          </p>
+
+          <p className={`mt-3 text-[14px] leading-snug ${isFeatured ? 'text-cream/85' : 'text-ink-muted'}`}>
+            {pack.hook}
+          </p>
+
+          <div className="mt-4 flex flex-col gap-1.5">
+            {pack.items.slice(0, 3).map((item) => (
+              <div key={item} className="flex items-start gap-2 text-[12px] leading-snug">
+                <Check className={`mt-0.5 h-3 w-3 shrink-0 ${isFeatured ? 'text-cream/60' : 'text-brand'}`} strokeWidth={2.5} />
+                <span className={isFeatured ? 'text-cream/80' : 'text-ink-muted'}>{item}</span>
+              </div>
+            ))}
           </div>
+
+          <p className={`mt-auto pt-4 text-[12px] font-medium ${isFeatured ? 'text-cream/60' : 'text-ink-muted'}`}>
+            Voir le détail →
+          </p>
         </div>
 
         {/* BACK */}
-        <div className="flip-face flip-face-back flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-white p-6">
-          <div className="flex min-h-0 flex-col">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-brand">{pack.tag}</p>
-            <p className="mb-3 mt-1 text-base font-medium text-ink">{pack.name}</p>
-            <div className="flex flex-col gap-1.5 overflow-y-auto">
-              {pack.inherits && (
-                <p className="mb-0.5 text-[11px] font-semibold text-brand-dark">{pack.inherits}</p>
-              )}
+        <div
+          className={`absolute inset-0 flex flex-col rounded-3xl p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+            isFeatured ? 'bg-brand text-cream' : 'border border-line bg-background text-ink'
+          }`}
+        >
+          <p className={`mb-3 text-[12px] italic leading-relaxed ${isFeatured ? 'text-cream/75' : 'text-ink-muted'}`}>
+            {pack.idealFor}
+          </p>
+
+          <div className="flex-1 overflow-y-auto">
+            {pack.inherits && (
+              <p className={`mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] ${isFeatured ? 'text-cream/50' : 'text-ink-muted'}`}>
+                {pack.inherits}
+              </p>
+            )}
+            <div className="flex flex-col gap-1.5">
               {pack.items.map((item) => (
-                <div key={item} className="flex items-start gap-2 text-xs leading-snug text-ink">
-                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-brand" strokeWidth={3} />
-                  {item}
+                <div key={item} className="flex items-start gap-2 text-[12px] leading-snug">
+                  <Check className={`mt-0.5 h-3 w-3 shrink-0 ${isFeatured ? 'text-cream/60' : 'text-brand'}`} strokeWidth={2.5} />
+                  <span className={isFeatured ? 'text-cream/85' : 'text-ink-muted'}>{item}</span>
                 </div>
               ))}
               {pack.exclusive?.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-2 text-xs font-medium leading-snug text-brand-dark"
-                >
-                  <Star className="mt-0.5 h-3 w-3 shrink-0 fill-gold text-brand" strokeWidth={2} />
-                  {item}
+                <div key={item} className="flex items-start gap-2 text-[12px] leading-snug">
+                  <Star className={`mt-0.5 h-3 w-3 shrink-0 fill-current ${isFeatured ? 'text-cream/80' : 'text-brand'}`} strokeWidth={0} />
+                  <span className={`font-medium ${isFeatured ? 'text-cream' : 'text-ink'}`}>{item}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-2.5 flex items-start gap-1.5 rounded-xl bg-brand/[0.07] px-3 py-2.5 text-[11px] leading-relaxed text-brand-dark">
-              <Lightbulb className="mt-0.5 h-3 w-3 shrink-0" />
-              {pack.result}
-            </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <div className="text-xl font-medium text-brand">
-              {pack.price} <span className="text-[11px] font-normal text-ink-muted">/ mois</span>
-            </div>
+          <div className="mt-4">
             <button
-              onClick={(e) => {
-                e.stopPropagation()
-                setFlipped(false)
-              }}
-              className="flex items-center gap-1 text-[11px] text-ink-muted transition-colors hover:text-ink"
+              onClick={() => setFlipped(false)}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-opacity hover:opacity-80 ${
+                isFeatured ? 'bg-cream/15 text-cream' : 'bg-cream-bg text-ink-muted'
+              }`}
             >
-              <RotateCcw className="h-3 w-3" /> Retourner
+              <RotateCcw className="h-3 w-3" /> Retour
             </button>
           </div>
         </div>

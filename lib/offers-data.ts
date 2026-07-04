@@ -4,6 +4,8 @@ export type Pack = {
   recommended: boolean
   hook: string
   price: string
+  /** Aide à la décision : "Idéal si..." */
+  idealFor: string
   /** En-tête "Tout le pack X, et en plus :" pour les paliers supérieurs */
   inherits?: string
   /** Lignes standards qui montent d'un palier à l'autre */
@@ -25,10 +27,9 @@ export type Combo = {
 
 export type Module = {
   label: string
-  /** Bénéfice court, orienté résultat */
   benefit: string
   price: string
-  kind: 'digital' | 'print'
+  kind: 'digital' | 'print' | 'service'
 }
 
 export type SectorData = {
@@ -43,12 +44,13 @@ export type SectorData = {
 export type SectorKey = 'local' | 'realestate'
 
 export const sectors: { key: SectorKey; label: string }[] = [
-  { key: 'local', label: 'Coffee shops · Salons de beauté · Boutiques de mode' },
-  { key: 'realestate', label: 'Mandataires immobiliers' },
+  { key: 'local', label: 'Commerces de proximité' },
+  { key: 'realestate', label: "Professionnels de l'immobilier" },
 ]
 
-/** Mention légale et conditions affichées sous les offres */
-export const pricingNote = 'Tarifs TTC · Engagement 3 mois, puis sans engagement'
+/** Mention TVA et conditions affichées sous les offres */
+export const pricingNote =
+  'Tarifs en euros nets de TVA — TVA non applicable, art. 293 B du CGI. Premier engagement de 3 mois pour installer une vraie régularité, puis continuation au mois.'
 
 export const data: Record<SectorKey, SectorData> = {
   local: {
@@ -63,6 +65,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: false,
         hook: 'Je lance ma présence en ligne sur de bonnes bases.',
         price: '390€',
+        idealFor: 'Idéal si vous souhaitez professionnaliser votre présence sans y consacrer vos soirées.',
         items: [
           'Identité visuelle et ligne éditoriale créées au lancement',
           '8 publications par mois',
@@ -79,6 +82,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: true,
         hook: "J'attire de nouveaux clients chaque semaine.",
         price: '590€',
+        idealFor: 'Idéal si vous publiez déjà ponctuellement mais souhaitez gagner en régularité et en cohérence.',
         inherits: 'Tout le pack Starter, et en plus :',
         items: [
           '12 publications par mois',
@@ -95,6 +99,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: false,
         hook: 'Je deviens la référence de mon quartier.',
         price: '850€',
+        idealFor: 'Idéal si vous souhaitez déléguer entièrement votre communication.',
         inherits: 'Tout le pack Croissance, et en plus :',
         items: [
           '16 publications par mois',
@@ -111,54 +116,64 @@ export const data: Record<SectorKey, SectorData> = {
     ],
     rc: [
       {
-        tag: 'CSM · Pack 1',
-        name: 'Essentiel',
+        tag: 'Relation client · Pack 1',
+        name: 'Présence',
         recommended: false,
-        hook: 'Je garde le lien avec mes clients.',
+        hook: 'Je prends soin de mes clients après leur visite.',
         price: '290€',
+        idealFor: 'Idéal si vous cherchez à soigner l\'après-visite sans alourdir votre quotidien.',
         items: [
-          'Outil simple pour suivre vos clients',
-          'Email de remerciement après chaque visite ou achat',
-          'Invitation à laisser un avis Google',
+          "Demande d'avis Google",
+          'Analyse des points de contact',
+          'Conseils simples et actions immédiates',
+          'Support mensuel',
         ],
-        result: "Vos clients repartent satisfaits et n'oublient pas de revenir.",
+        result: 'Vos clients repartent satisfaits et pensent à vous en premier.',
       },
       {
-        tag: 'CSM · Pack 2',
-        name: 'Fidélisation',
+        tag: 'Relation client · Pack 2',
+        name: 'Suivi',
         recommended: true,
-        hook: 'Mes clients reviennent et en parlent autour d’eux.',
+        hook: 'Je structure ma relation client.',
         price: '490€',
-        inherits: 'Tout le pack Essentiel, et en plus :',
-        items: ['Programme de fidélité sur mesure', 'Relance des clients perdus de vue'],
-        exclusive: ['Suivi et réponse à tous vos avis en ligne'],
-        result: 'Une clientèle fidèle, régulière, et qui vous recommande.',
+        idealFor: 'Idéal si vous souhaitez organiser votre suivi client et ne laisser personne sans réponse.',
+        inherits: 'Tout le pack Présence, et en plus :',
+        items: [
+          'Outil simple de suivi de vos clients',
+          'Identification des moments clés du parcours',
+          'Messages adaptés à chaque étape',
+        ],
+        exclusive: ['Gestion complète de vos avis en ligne'],
+        result: 'Une relation client organisée, régulière et sans effort de votre part.',
       },
       {
-        tag: 'CSM · Pack 3',
-        name: 'Recommandation',
+        tag: 'Relation client · Pack 3',
+        name: 'Expérience',
         recommended: false,
-        hook: 'Mes clients deviennent ma meilleure publicité.',
+        hook: 'Je transforme chaque visite en relation durable.',
         price: '650€',
-        inherits: 'Tout le pack Fidélisation, et en plus :',
-        items: ['Relances automatiques des clients perdus de vue'],
-        exclusive: [
-          'Système de parrainage : vos clients en amènent d’autres',
-          'Bilan mensuel de votre relation client',
+        idealFor: 'Idéal si vous voulez faire de l\'expérience client votre principale force concurrentielle.',
+        inherits: 'Tout le pack Suivi, et en plus :',
+        items: [
+          'Audit complet du parcours client',
+          'Analyse des retours et points de friction',
+          'Recommandations stratégiques',
+          'Ajustements continus',
         ],
-        result: 'Un flux régulier de nouveaux clients, sans effort de votre part.',
+        exclusive: ['Accompagnement personnalisé et bilan mensuel'],
+        result: 'Une expérience client qui vous distingue et génère de la fidélité naturelle.',
       },
     ],
     combos: [
       {
-        name: 'Pack Starter + Pack Essentiel',
+        name: 'Pack Starter + Pack Présence',
         original: '680€',
         price: '580€',
         save: '−100€',
         featured: false,
       },
       {
-        name: 'Pack Croissance + Pack Fidélisation',
+        name: 'Pack Croissance + Pack Suivi',
         original: '1 080€',
         price: '920€',
         save: '−160€',
@@ -166,7 +181,7 @@ export const data: Record<SectorKey, SectorData> = {
         bonus: '1 campagne SMS offerte chaque mois',
       },
       {
-        name: 'Pack Premium + Pack Recommandation',
+        name: 'Pack Premium + Pack Expérience',
         original: '1 500€',
         price: '1 270€',
         save: '−230€',
@@ -176,27 +191,28 @@ export const data: Record<SectorKey, SectorData> = {
     modules: [
       {
         label: 'Campagne SMS',
-        benefit: 'Remplissez vos creux et annoncez vos offres en quelques minutes.',
-        price: '120€',
+        benefit: 'Informez, remerciez ou reprenez contact avec vos clients au bon moment.',
+        price: 'sur devis',
         kind: 'digital',
       },
       {
         label: 'Newsletter',
-        benefit: 'Gardez le lien avec vos clients et donnez-leur envie de revenir.',
-        price: 'à partir de 150€',
+        benefit: 'Gardez le lien avec vos clients entre deux visites.',
+        price: 'sur devis',
         kind: 'digital',
       },
       {
-        label: 'Flyers & cartes de visite',
-        benefit: 'Des supports à votre image, prêts à distribuer en boutique.',
+        label: 'Petites attentions client',
+        benefit: 'Des gestes qui marquent vos clients après un achat ou une visite.',
         price: 'sur devis',
         kind: 'print',
       },
       {
-        label: 'Goodies personnalisés',
-        benefit: 'Marquez les esprits avec des objets qui font parler de vous.',
-        price: 'sur devis',
-        kind: 'print',
+        label: 'Intervention ponctuelle',
+        benefit:
+          "Événement, inauguration, accompagnement stratégique ou besoin spécifique : je m'adapte à vos besoins.",
+        price: 'à partir de 150€',
+        kind: 'service',
       },
     ],
   },
@@ -212,6 +228,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: false,
         hook: 'Je soigne ma première impression en ligne.',
         price: '490€',
+        idealFor: 'Idéal si vous débutez en ligne et souhaitez poser des bases solides.',
         items: [
           'Identité visuelle et ligne éditoriale créées au lancement',
           '8 publications par mois',
@@ -228,6 +245,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: true,
         hook: "J'attire acquéreurs et vendeurs à ma place.",
         price: '690€',
+        idealFor: 'Idéal si vous publiez déjà mais voulez plus de régularité et de contacts entrants.',
         inherits: 'Tout le pack Starter, et en plus :',
         items: [
           '12 publications par mois',
@@ -244,6 +262,7 @@ export const data: Record<SectorKey, SectorData> = {
         recommended: false,
         hook: 'Je deviens la référence immobilière de mon secteur.',
         price: '950€',
+        idealFor: 'Idéal si vous souhaitez déléguer entièrement votre communication et dominer votre secteur.',
         inherits: 'Tout le pack Croissance, et en plus :',
         items: [
           '16 publications par mois',
@@ -260,49 +279,53 @@ export const data: Record<SectorKey, SectorData> = {
     ],
     rc: [
       {
-        tag: 'CSM · Pack 1',
+        tag: 'Relation client · Pack 1',
         name: 'Essentiel',
         recommended: false,
         hook: 'Je reste présent après chaque vente.',
         price: '390€',
+        idealFor: 'Idéal si vous voulez rester présent après chaque transaction et multiplier les recommandations.',
         items: [
           'Email une semaine après la vente pour prendre des nouvelles',
           'Email un mois après avec les bonnes adresses du quartier',
-          'Invitation à laisser un avis Google',
+          "Invitation à laisser un avis Google",
         ],
         result: 'Vos clients se souviennent de vous, longtemps après la vente.',
       },
       {
-        tag: 'CSM · Pack 2',
-        name: 'Fidélisation',
+        tag: 'Relation client · Pack 2',
+        name: 'Relation durable',
         recommended: true,
-        hook: 'Je transforme chaque vente en relation durable.',
+        hook: 'Je transforme chaque vente en relation sur le long terme.',
         price: '590€',
+        idealFor: 'Idéal si vous souhaitez entretenir la relation avec chaque client sur le long terme.',
         inherits: 'Tout le pack Essentiel, et en plus :',
         items: [
-          'Suivi de A à Z (acheteur, vendeur, prospect)',
-          'Outil simple pour suivre vos contacts et ne jamais perdre le fil',
-          'Messages de suivi personnalisés à chaque étape',
+          'Suivi personnalisé de chaque contact (acheteur, vendeur, prospect)',
+          'Outil simple pour ne jamais perdre le fil',
+          'Messages de suivi adaptés à chaque étape',
         ],
-        exclusive: ['Emails de relance des prospects sans nouvelles'],
+        exclusive: ['Relance des prospects sans nouvelles'],
         result: 'Des clients qui reviennent vers vous pour leur prochain projet.',
       },
       {
-        tag: 'CSM · Pack 3',
+        tag: 'Relation client · Pack 3',
         name: 'Recommandation',
         recommended: false,
-        hook: 'Je transforme chaque client en apporteur d’affaires.',
+        hook: 'Je reste présent dans la tête de mes anciens clients.',
         price: '790€',
-        inherits: 'Tout le pack Fidélisation, et en plus :',
+        idealFor: 'Idéal si votre activité repose en grande partie sur le bouche-à-oreille.',
+        inherits: 'Tout le pack Relation durable, et en plus :',
         items: [
-          'Emails réguliers pour rester dans la tête de vos anciens clients',
-          'Relances automatiques des contacts perdus de vue',
+          'Emails réguliers pour maintenir le lien avec vos anciens clients',
+          'Partage de conseils immobiliers et actualités du marché',
+          'Relances des contacts perdus de vue',
         ],
         exclusive: [
-          'Système de parrainage : chaque client devient apporteur d’affaires',
+          'Suivi personnalisé sur le long terme',
           'Bilan mensuel de votre relation client',
         ],
-        result: 'Un réseau de clients qui vous recommandent naturellement.',
+        result: 'Vous restez la référence à qui vos anciens clients pensent en premier.',
       },
     ],
     combos: [
@@ -314,7 +337,7 @@ export const data: Record<SectorKey, SectorData> = {
         featured: false,
       },
       {
-        name: 'Pack Croissance + Pack Fidélisation',
+        name: 'Pack Croissance + Pack Relation durable',
         original: '1 280€',
         price: '1 090€',
         save: '−190€',
@@ -332,27 +355,28 @@ export const data: Record<SectorKey, SectorData> = {
     modules: [
       {
         label: 'Campagne SMS',
-        benefit: 'Prévenez vos contacts dès qu’un bien correspond à leur recherche.',
-        price: '120€',
+        benefit: 'Informez, remerciez ou reprenez contact avec vos clients au bon moment.',
+        price: 'sur devis',
         kind: 'digital',
       },
       {
         label: 'Newsletter',
-        benefit: 'Restez présent auprès de vos prospects et anciens clients.',
-        price: 'à partir de 150€',
+        benefit: 'Gardez le lien avec vos clients entre deux transactions.',
+        price: 'sur devis',
         kind: 'digital',
       },
       {
-        label: 'Flyers & cartes de visite',
-        benefit: 'Des supports pro pour vos prospections et boîtages.',
+        label: 'Petites attentions client',
+        benefit: 'Des gestes qui marquent vos clients après une vente ou une signature.',
         price: 'sur devis',
         kind: 'print',
       },
       {
-        label: 'Goodies personnalisés',
-        benefit: 'Des attentions qui marquent vos clients après une vente.',
-        price: 'sur devis',
-        kind: 'print',
+        label: 'Intervention ponctuelle',
+        benefit:
+          "Événement, inauguration, accompagnement stratégique ou besoin spécifique : je m'adapte à vos besoins.",
+        price: 'à partir de 150€',
+        kind: 'service',
       },
     ],
   },

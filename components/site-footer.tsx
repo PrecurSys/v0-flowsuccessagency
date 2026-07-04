@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Instagram } from "lucide-react"
 
 export function SiteFooter() {
   return (
@@ -12,21 +13,33 @@ export function SiteFooter() {
             <p className="mt-1 text-[13px] text-ink-muted">
               Community management &amp; relation client
             </p>
-            <p className="text-[13px] text-ink-muted">Présentiel · Montpellier &amp; alentours</p>
+            <p className="text-[13px] text-ink-muted">Présentiel selon votre secteur · Visio partout en France</p>
+            <a
+              href="https://www.instagram.com/marion.flowsuccessagency"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-ink-muted transition-colors hover:text-brand"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              @marion.flowsuccessagency
+            </a>
           </div>
 
           <nav className="flex flex-col gap-2 text-[13px]" aria-label="Pages">
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">
               Navigation
             </span>
-            <Link href="/#offres" className="text-ink-muted transition-colors hover:text-ink">
+            <Link href="/offres" className="text-ink-muted transition-colors hover:text-ink">
               Offres
             </Link>
-            <Link href="/#maquette" className="text-ink-muted transition-colors hover:text-ink">
-              Maquette offerte
+            <Link href="/ressources" className="text-ink-muted transition-colors hover:text-ink">
+              Ressources
             </Link>
             <Link href="/a-propos" className="text-ink-muted transition-colors hover:text-ink">
               À propos
+            </Link>
+            <Link href="/faq" className="text-ink-muted transition-colors hover:text-ink">
+              FAQ
             </Link>
             <Link href="/rendez-vous" className="text-ink-muted transition-colors hover:text-ink">
               Prendre rendez-vous
@@ -34,7 +47,7 @@ export function SiteFooter() {
           </nav>
 
           <nav className="flex flex-col gap-2 text-[13px]" aria-label="Informations légales">
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">
               Légal
             </span>
             <Link

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight, Heart, MessageCircle, Sparkles } from 'lucide-react'
+import { Heart, MessageCircle, Sparkles } from 'lucide-react'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { CtaSection } from '@/components/cta-section'
 
 export const metadata: Metadata = {
   title: 'À propos — Marion · Community management & relation client',
@@ -34,8 +34,8 @@ export default function AProposPage() {
       <SiteNav />
 
       {/* Intro */}
-      <section className="mx-auto max-w-5xl px-6 pb-12 pt-16 md:px-12 md:pt-24">
-        <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.15em] text-brand">À propos</p>
+      <section className="mx-auto max-w-5xl px-6 pb-12 pt-10 md:px-12 md:pt-14">
+        <p className="mb-6 text-[12px] font-medium uppercase tracking-[0.15em] text-brand">À propos</p>
         <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
           <div className="flex flex-col gap-4">
             <div className="overflow-hidden rounded-3xl border border-line">
@@ -51,9 +51,9 @@ export default function AProposPage() {
                 Marion<span className="text-brand">.</span>
               </p>
               <p className="mt-1 text-[13px] text-ink-muted">
-                Community management &amp; relation client
+                Community management · Relation client
                 <br />
-                Montpellier &amp; alentours
+                Présentiel dans le Sud de la France et en région lyonnaise
               </p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function AProposPage() {
       <div className="mx-auto h-px max-w-5xl bg-line" />
 
       {/* Mon approche */}
-      <section className="mx-auto max-w-3xl px-6 py-14 md:px-12">
+      <section className="mx-auto max-w-3xl px-6 py-10 md:px-12">
         <h2 className="font-serif text-2xl text-ink md:text-[28px]">Ma vision</h2>
         <div className="mt-5 flex flex-col gap-4 text-pretty text-[15px] leading-relaxed text-ink-muted">
           <p>
@@ -86,7 +86,7 @@ export default function AProposPage() {
             qu&apos;on revient, qu&apos;on en parle autour de soi, qu&apos;on devient fidèle.
           </p>
           <p>
-            Les coffee shops, les salons de beauté, les boutiques de mode, l&apos;immobilier : ce sont des univers qui me
+            Les commerces de proximité et les professionnels de l&apos;immobilier : ce sont des univers qui me
             passionnent. J&apos;aime leur exigence, leur sens du détail et la place qu&apos;ils accordent à la relation
             humaine. C&apos;est pour ces métiers-là que j&apos;ai imaginé une méthode complète, qui relie le community
             management à la relation client.
@@ -102,7 +102,7 @@ export default function AProposPage() {
       </section>
 
       {/* Valeurs */}
-      <section className="bg-cream-bg px-6 py-14 md:px-12">
+      <section className="bg-cream-bg px-6 py-10 md:px-12">
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-8 text-center font-serif text-2xl text-ink md:text-[28px]">Ce qui me guide</h2>
           <div className="grid gap-4 md:grid-cols-3">
@@ -122,21 +122,7 @@ export default function AProposPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-brand px-6 py-16 text-center md:px-12">
-        <h2 className="mx-auto max-w-xl text-balance font-serif text-2xl text-cream md:text-3xl">
-          Envie d&apos;en discuter autour d&apos;un café ?
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-relaxed text-cream/85">
-          Le premier rendez-vous d&apos;1 heure est offert, sans engagement.
-        </p>
-        <Link
-          href="/rendez-vous"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-cream px-8 py-3.5 text-[15px] font-medium text-brand transition-opacity hover:opacity-90"
-        >
-          Prendre rendez-vous <ArrowRight className="h-4 w-4" />
-        </Link>
-      </section>
+      <CtaSection />
 
       <SiteFooter />
     </main>
