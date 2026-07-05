@@ -6,7 +6,6 @@ import { AboutTeaser } from '@/components/about-teaser'
 import { HowItWorks } from '@/components/how-it-works'
 import { WhyFSA } from '@/components/why-fsa'
 import { ProofSection } from '@/components/proof-section'
-import { Testimonials } from '@/components/testimonials'
 import { CtaSection } from '@/components/cta-section'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -21,7 +20,6 @@ export function HomeContent() {
       <HowItWorks />
       <WhyFSA />
       <ProofSection />
-      <Testimonials />
       <CtaSection />
       <SiteFooter />
     </>
